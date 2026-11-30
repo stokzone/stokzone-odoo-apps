@@ -1,107 +1,237 @@
-<section class="container" style="color: #111414;">
+<section class="container" style="color: #111414; font-family: Manrope, Arial, sans-serif;">
 
-    <div class="row">
-        <div class="col-md-12 text-center" style="padding-top: 32px; padding-bottom: 8px;">
-            <img src="icon.png" alt="Stokzone" width="96" height="96"/>
-            <h1 style="font-weight: 800; font-size: 36px; color: #0B1220; margin-top: 16px; margin-bottom: 8px;">Stokzone Connector</h1>
-            <p style="font-size: 19px; color: #3A4446; margin-bottom: 0;">Connect Odoo to Stokzone in one click — no API keys to copy by hand.</p>
+    <!-- HERO -->
+    <div class="row" style="background-color: #0b1414; border-radius: 0; margin-top: 16px; padding: 40px 24px 32px 24px;">
+        <div class="col-md-12 text-center">
+            <img src="icon.png" alt="Stokzone" width="88" height="88"/>
+            <h1 style="color: #f2f3f3; font-weight: 800; font-size: 40px; margin-top: 18px; margin-bottom: 10px;">Stokzone Connector</h1>
+            <p style="color: #b4bdbd; font-size: 20px; margin-bottom: 18px;">Connect Odoo to Stokzone in one click &mdash; marketplace and web-store orders, stock and prices in one flow, without copying API keys by hand.</p>
+            <p style="margin-bottom: 0;">
+                <span style="background-color: #00fdc7; color: #0b1414; font-weight: 800; font-size: 15px; padding: 6px 14px;">Odoo 17 &middot; 18 &middot; 19 &middot; 20</span>
+                <span style="color: #d7dddd; font-weight: 700; font-size: 15px; padding: 6px 14px; border: 2px solid #3a4a49; margin-left: 8px;">Community &amp; Enterprise &middot; on-premise &amp; Odoo.sh</span>
+            </p>
         </div>
     </div>
 
-    <div class="row">
-        <div class="col-md-12" style="padding-top: 16px;">
-            <div class="alert alert-info" style="border-radius: 12px; font-size: 15px;">
-                <b>Requires a Stokzone account (external service).</b>
-                Stokzone is a multichannel commerce platform: it brings marketplace and e-commerce orders
-                into your Odoo workflow and keeps stock and prices in sync. This module is free; the Stokzone
-                service is subscribed separately.
+    <div class="row" style="margin-top: 20px;">
+        <div class="col-md-12">
+            <div class="alert alert-info" style="font-size: 15px;">
+                <b>Stokzone is an external service.</b> Stokzone is a multichannel commerce platform: it brings marketplace and
+                e-commerce orders into your Odoo workflow and keeps stock and prices in sync. This module only builds the secure
+                bridge; the Stokzone service is subscribed separately.
             </div>
         </div>
     </div>
 
-    <div class="row">
-        <div class="col-md-12" style="padding-top: 8px;">
-            <h2 style="font-weight: 800; font-size: 24px; color: #0B1220;">What it does</h2>
-            <ul style="font-size: 15px;">
-                <li style="margin-bottom: 6px;"><b>One-click connection.</b> Settings &gt; Stokzone &gt; <i>Connect to Stokzone</i>. The module creates a
-                    dedicated, password-less <b>API-key-only bot user</b> with the least privileges Stokzone needs and sends
-                    the key server-to-server over HTTPS. Your browser only carries a one-time code that expires after 10 minutes.</li>
-                <li style="margin-bottom: 6px;"><b>You confirm in Stokzone.</b> Stokzone first shows the Odoo address, database and company;
-                    nothing is connected until you press <i>Connect this Odoo</i>.</li>
-                <li style="margin-bottom: 6px;"><b>Pre-flight check.</b> See the company, warehouse, currency / pricelist and tax mode
-                    (prices including or excluding tax) Stokzone will use.</li>
-                <li style="margin-bottom: 6px;"><b>Real-time notifications (optional).</b> Order confirmed or cancelled, stock changed,
-                    sales price changed: a signed (HMAC-SHA256) notification is queued and delivered with automatic retries.
-                    Without notifications Stokzone keeps synchronizing periodically.</li>
-                <li style="margin-bottom: 6px;"><b>Status panel.</b> Connection state, last report from Stokzone, delivered / pending /
-                    failed notifications and a log.</li>
-                <li style="margin-bottom: 6px;"><b>Key rotation and clean uninstall.</b> Rotate the API key at any time. Disconnecting or
-                    uninstalling revokes every Stokzone API key, archives the bot user and removes the module settings.</li>
-            </ul>
+    <!-- FEATURES GRID -->
+    <div class="row" style="margin-top: 24px;">
+        <div class="col-md-12">
+            <h2 style="font-weight: 800; font-size: 28px; color: #0b1414; border-left: 6px solid #00fdc7; padding-left: 12px;">What it does</h2>
+        </div>
+    </div>
+    <div class="row" style="margin-top: 8px;">
+        <div class="col-md-4" style="padding: 12px;">
+            <div style="border: 1px solid #d5dbdb; padding: 18px; height: 100%;">
+                <h3 style="font-weight: 800; font-size: 18px; color: #0b1414;">One-click connection</h3>
+                <p style="font-size: 15px; color: #3a4446;">Settings &gt; Stokzone &gt; <i>Connect to Stokzone</i>. No API key to copy: the module creates it and hands it over server-to-server.</p>
+            </div>
+        </div>
+        <div class="col-md-4" style="padding: 12px;">
+            <div style="border: 1px solid #d5dbdb; padding: 18px; height: 100%;">
+                <h3 style="font-weight: 800; font-size: 18px; color: #0b1414;">Least-privilege bot user</h3>
+                <p style="font-size: 15px; color: #3a4446;">A dedicated, password-less user with only the rights Stokzone needs. Keys expire and rotate automatically every 60 days.</p>
+            </div>
+        </div>
+        <div class="col-md-4" style="padding: 12px;">
+            <div style="border: 1px solid #d5dbdb; padding: 18px; height: 100%;">
+                <h3 style="font-weight: 800; font-size: 18px; color: #0b1414;">You stay in control</h3>
+                <p style="font-size: 15px; color: #3a4446;">Stokzone shows the Odoo address, database and company first. Nothing is connected until you confirm.</p>
+            </div>
+        </div>
+        <div class="col-md-4" style="padding: 12px;">
+            <div style="border: 1px solid #d5dbdb; padding: 18px; height: 100%;">
+                <h3 style="font-weight: 800; font-size: 18px; color: #0b1414;">Real-time notifications</h3>
+                <p style="font-size: 15px; color: #3a4446;">Order confirmed or cancelled, stock or price changed: a signed (HMAC-SHA256) notice with automatic retries. Optional.</p>
+            </div>
+        </div>
+        <div class="col-md-4" style="padding: 12px;">
+            <div style="border: 1px solid #d5dbdb; padding: 18px; height: 100%;">
+                <h3 style="font-weight: 800; font-size: 18px; color: #0b1414;">Pre-flight check</h3>
+                <p style="font-size: 15px; color: #3a4446;">See the company, warehouse, currency / pricelist and tax mode Stokzone will use before you connect.</p>
+            </div>
+        </div>
+        <div class="col-md-4" style="padding: 12px;">
+            <div style="border: 1px solid #d5dbdb; padding: 18px; height: 100%;">
+                <h3 style="font-weight: 800; font-size: 18px; color: #0b1414;">Clean disconnect</h3>
+                <p style="font-size: 15px; color: #3a4446;">Disconnecting or uninstalling revokes every Stokzone key, archives the bot user and removes the settings.</p>
+            </div>
         </div>
     </div>
 
-    <div class="row">
-        <div class="col-md-12 text-center" style="padding-top: 16px;">
-            <img src="screenshot_1_settings.png" alt="Stokzone settings in Odoo before connecting" class="img-fluid"
-                 style="border: 1px solid #DDE3E2; border-radius: 12px;"/>
-            <p style="font-size: 13px; color: #5A6466; margin-top: 8px;">Settings &gt; Stokzone: consent, warehouse and pre-flight check.</p>
+    <!-- FLOW -->
+    <div class="row" style="margin-top: 32px;">
+        <div class="col-md-12">
+            <h2 style="font-weight: 800; font-size: 28px; color: #0b1414; border-left: 6px solid #00fdc7; padding-left: 12px;">How the data flows</h2>
+            <p style="font-size: 16px; color: #3a4446; margin-top: 12px;">Odoo stays the source of your products, prices, stock and invoices. Stokzone works through the bot user, inside Odoo's access rights.</p>
+        </div>
+    </div>
+    <div class="row text-center" style="margin-top: 8px;">
+        <div class="col-md-3" style="padding: 10px;"><div style="background-color: #0b1414; color: #f2f3f3; padding: 16px; font-weight: 700;">Marketplaces &amp; web stores</div></div>
+        <div class="col-md-1" style="padding-top: 22px; font-size: 22px; font-weight: 800; color: #00a884;">&rarr;</div>
+        <div class="col-md-4" style="padding: 10px;"><div style="background-color: #00fdc7; color: #0b1414; padding: 16px; font-weight: 800;">Stokzone: orders, stock, prices</div></div>
+        <div class="col-md-1" style="padding-top: 22px; font-size: 22px; font-weight: 800; color: #00a884;">&harr;</div>
+        <div class="col-md-3" style="padding: 10px;"><div style="background-color: #0b1414; color: #f2f3f3; padding: 16px; font-weight: 700;">Odoo: sales orders, deliveries, stock, invoices</div></div>
+    </div>
+
+    <!-- SCREENSHOTS -->
+    <div class="row" style="margin-top: 32px;">
+        <div class="col-md-12">
+            <h2 style="font-weight: 800; font-size: 28px; color: #0b1414; border-left: 6px solid #00fdc7; padding-left: 12px;">Screenshots</h2>
+        </div>
+    </div>
+    <div class="row" style="margin-top: 12px;">
+        <div class="col-md-12 text-center" style="margin-bottom: 28px;">
+            <img src="screenshot_1_odoo_settings.png" alt="Stokzone settings in Odoo" class="img-fluid" style="border: 1px solid #d5dbdb;"/>
+            <p style="font-size: 15px; color: #3a4446; margin-top: 8px;"><b>1.</b> Odoo Settings &gt; Stokzone: consent, warehouse and the Connect button.</p>
+        </div>
+        <div class="col-md-12 text-center" style="margin-bottom: 28px;">
+            <img src="screenshot_2_confirm.png" alt="Confirm the Odoo connection in Stokzone" class="img-fluid" style="border: 1px solid #d5dbdb;"/>
+            <p style="font-size: 15px; color: #3a4446; margin-top: 8px;"><b>2.</b> Stokzone asks you to confirm the Odoo address, database and company.</p>
+        </div>
+        <div class="col-md-12 text-center" style="margin-bottom: 28px;">
+            <img src="screenshot_3_status.png" alt="Connection status in Stokzone" class="img-fluid" style="border: 1px solid #d5dbdb;"/>
+            <p style="font-size: 15px; color: #3a4446; margin-top: 8px;"><b>3.</b> Connection status: products and orders received, last synchronization.</p>
+        </div>
+        <div class="col-md-12 text-center" style="margin-bottom: 28px;">
+            <img src="screenshot_4_orders.png" alt="Odoo orders in Stokzone" class="img-fluid" style="border: 1px solid #d5dbdb;"/>
+            <p style="font-size: 15px; color: #3a4446; margin-top: 8px;"><b>4.</b> Confirmed Odoo sales orders in Stokzone, next to marketplace orders.</p>
+        </div>
+        <div class="col-md-12 text-center" style="margin-bottom: 28px;">
+            <img src="screenshot_5_odoo_sales.png" alt="Sales orders in Odoo" class="img-fluid" style="border: 1px solid #d5dbdb;"/>
+            <p style="font-size: 15px; color: #3a4446; margin-top: 8px;"><b>5.</b> Odoo remains the source of orders, prices and stock.</p>
+        </div>
+        <div class="col-md-12 text-center" style="margin-bottom: 12px;">
+            <img src="screenshot_6_api_key.png" alt="Odoo API key for Odoo Online" class="img-fluid" style="border: 1px solid #d5dbdb;"/>
+            <p style="font-size: 15px; color: #3a4446; margin-top: 8px;"><b>6.</b> On Odoo Online, connect with an API key instead of the module.</p>
         </div>
     </div>
 
-    <div class="row">
-        <div class="col-md-12" style="padding-top: 16px;">
-            <h2 style="font-weight: 800; font-size: 24px; color: #0B1220;">How to connect</h2>
-            <ol style="font-size: 15px;">
-                <li style="margin-bottom: 6px;">Install <i>Stokzone Connector</i>. Open <b>Settings &gt; Stokzone</b>, tick
-                    <i>I agree to share data with Stokzone</i> and choose the warehouse.</li>
-                <li style="margin-bottom: 6px;">Click <b>Connect to Stokzone</b>. Stokzone opens in the same tab; sign in if asked.</li>
-                <li style="margin-bottom: 6px;">Check the Odoo address and click <b>Connect this Odoo</b>. Optionally enable
-                    <i>Real-time notifications</i> and send a test notification.</li>
-            </ol>
+    <!-- HOW TO CONNECT -->
+    <div class="row" style="margin-top: 24px;">
+        <div class="col-md-12">
+            <h2 style="font-weight: 800; font-size: 28px; color: #0b1414; border-left: 6px solid #00fdc7; padding-left: 12px;">How to connect (on-premise and Odoo.sh)</h2>
+        </div>
+    </div>
+    <div class="row" style="margin-top: 12px;">
+        <div class="col-md-4" style="padding: 10px;">
+            <p style="font-weight: 800; font-size: 17px; color: #0b1414;"><span style="background-color: #00fdc7; padding: 2px 9px;">1</span> Install and open Settings</p>
+            <p style="font-size: 15px; color: #3a4446;">Install <i>Stokzone Connector</i>, open <b>Settings &gt; Stokzone</b>, tick <i>Data sharing</i>, choose the warehouse and click <b>Connect to Stokzone</b>.</p>
+            <img src="adim_1_settings.png" alt="Step 1" class="img-fluid" style="border: 1px solid #d5dbdb;"/>
+        </div>
+        <div class="col-md-4" style="padding: 10px;">
+            <p style="font-weight: 800; font-size: 17px; color: #0b1414;"><span style="background-color: #00fdc7; padding: 2px 9px;">2</span> Confirm in Stokzone</p>
+            <p style="font-size: 15px; color: #3a4446;">Stokzone opens in the same tab (sign in if asked). Check the Odoo address, tick the box and click <b>Connect this Odoo</b>.</p>
+            <img src="adim_2_confirm.png" alt="Step 2" class="img-fluid" style="border: 1px solid #d5dbdb;"/>
+        </div>
+        <div class="col-md-4" style="padding: 10px;">
+            <p style="font-weight: 800; font-size: 17px; color: #0b1414;"><span style="background-color: #00fdc7; padding: 2px 9px;">3</span> Check the status</p>
+            <p style="font-size: 15px; color: #3a4446;">Odoo shows <i>Connected</i>; Stokzone lists the store with its products and orders. Optionally enable real-time notifications.</p>
+            <img src="adim_3_status.png" alt="Step 3" class="img-fluid" style="border: 1px solid #d5dbdb;"/>
         </div>
     </div>
 
-    <div class="row">
-        <div class="col-md-6" style="padding-top: 16px;">
-            <h2 style="font-weight: 800; font-size: 24px; color: #0B1220;">Requirements</h2>
-            <ul style="font-size: 15px;">
-                <li>Odoo 17.0, 18.0, 19.0 or 20.0 — Community or Enterprise, <b>on-premise or Odoo.sh</b>.</li>
-                <li>Sales app. Inventory is optional: when installed, the <i>Stokzone Connector - Inventory</i>
-                    bridge is installed automatically (warehouse choice and stock notifications).</li>
-                <li>Outgoing HTTPS from your Odoo server to Stokzone, and your Odoo reachable by Stokzone.</li>
-                <li><b>Not for Odoo Online (SaaS):</b> Odoo Online does not allow third-party modules. Odoo Online customers on
-                    the Custom plan connect with an API key instead.</li>
+    <div class="row" style="margin-top: 24px;">
+        <div class="col-md-12">
+            <h2 style="font-weight: 800; font-size: 28px; color: #0b1414; border-left: 6px solid #00fdc7; padding-left: 12px;">Odoo Online (SaaS): connect with an API key</h2>
+            <p style="font-size: 16px; color: #3a4446; margin-top: 12px;">Odoo Online does not allow third-party modules, so this module cannot be installed there. Connect from Stokzone with an API key instead:</p>
+        </div>
+    </div>
+    <div class="row" style="margin-top: 4px;">
+        <div class="col-md-4" style="padding: 10px;">
+            <p style="font-weight: 800; font-size: 17px; color: #0b1414;"><span style="background-color: #00fdc7; padding: 2px 9px;">1</span> Open your preferences</p>
+            <p style="font-size: 15px; color: #3a4446;">In Odoo, click your avatar &gt; <b>My Preferences</b> &gt; <b>Security</b> (Account Security in older versions) &gt; <b>Add API Key</b> (New API Key).</p>
+            <img src="online_1_security.png" alt="Odoo preferences, Security tab" class="img-fluid" style="border: 1px solid #d5dbdb;"/>
+        </div>
+        <div class="col-md-4" style="padding: 10px;">
+            <p style="font-weight: 800; font-size: 17px; color: #0b1414;"><span style="background-color: #00fdc7; padding: 2px 9px;">2</span> Create the key</p>
+            <p style="font-size: 15px; color: #3a4446;">Confirm your password, name the key <i>Stokzone</i>, choose how long it stays valid (Stokzone loses access when the key expires) and click <b>Generate key</b>. Copy it: Odoo shows it only once.</p>
+            <img src="online_2_new_key.png" alt="New API key dialog in Odoo" class="img-fluid" style="border: 1px solid #d5dbdb;"/>
+        </div>
+        <div class="col-md-4" style="padding: 10px;">
+            <p style="font-weight: 800; font-size: 17px; color: #0b1414;"><span style="background-color: #00fdc7; padding: 2px 9px;">3</span> Enter it in Stokzone</p>
+            <p style="font-size: 15px; color: #3a4446;">In Stokzone open <b>Integrations &gt; E-commerce &gt; Odoo &gt; Connect Now</b> and enter the Odoo address, database, user e-mail and the API key.</p>
+            <img src="online_3_stokzone.png" alt="Odoo connection form in Stokzone" class="img-fluid" style="border: 1px solid #d5dbdb;"/>
+        </div>
+    </div>
+
+    <!-- REQUIREMENTS + PRIVACY -->
+    <div class="row" style="margin-top: 28px;">
+        <div class="col-md-6">
+            <h2 style="font-weight: 800; font-size: 24px; color: #0b1414; border-left: 6px solid #00fdc7; padding-left: 12px;">Requirements</h2>
+            <ul style="font-size: 15px; color: #3a4446;">
+                <li>Odoo 17.0, 18.0, 19.0 or 20.0 &mdash; Community or Enterprise, on-premise or Odoo.sh.</li>
+                <li>Sales app. Inventory is optional: when it is installed, <i>Stokzone Connector - Inventory</i> is installed automatically (warehouse choice and stock notifications).</li>
+                <li>Outgoing HTTPS from your Odoo server to Stokzone, and your Odoo reachable from Stokzone.</li>
+                <li>A Stokzone account (separate subscription).</li>
                 <li>On Odoo Enterprise the bot is an internal user and counts as a user in your subscription.</li>
             </ul>
         </div>
-        <div class="col-md-6" style="padding-top: 16px;">
-            <h2 style="font-weight: 800; font-size: 24px; color: #0B1220;">Data and privacy</h2>
-            <ul style="font-size: 15px;">
+        <div class="col-md-6">
+            <h2 style="font-weight: 800; font-size: 24px; color: #0b1414; border-left: 6px solid #00fdc7; padding-left: 12px;">Data and privacy</h2>
+            <ul style="font-size: 15px; color: #3a4446;">
                 <li>Nothing is sent before an administrator gives consent and clicks <i>Connect to Stokzone</i>.</li>
-                <li>Through the bot user Stokzone reads and updates sales orders and deliveries, products and sales prices,
-                    stock in the selected warehouse and customer invoices — always within Odoo's access rights for that user.</li>
-                <li>Notifications contain only the event name, the model and the record id — no customer data.</li>
+                <li>Through the bot user, Stokzone reads and updates sales orders and deliveries, products and sales prices, stock in the selected warehouse and customer invoices &mdash; always within Odoo's access rights for that user.</li>
+                <li>Notifications contain only the event name, the model and the record id &mdash; no customer data.</li>
                 <li>The API key is never stored in Odoo and is only sent to the Stokzone HTTPS address.</li>
-                <li>Privacy policy: <a href="https://stokzone.com/en/privacy" target="_blank" rel="noopener">stokzone.com/en/privacy</a> (Türkçe: <a href="https://stokzone.com/gizlilik" target="_blank" rel="noopener">stokzone.com/gizlilik</a>)</li>
+                <li>Privacy policy: stokzone.com/en/privacy</li>
             </ul>
         </div>
     </div>
 
-    <div class="row">
-        <div class="col-md-12" style="padding-top: 16px;">
-            <h2 style="font-weight: 800; font-size: 22px; color: #0B1220;">Türkçe özet</h2>
-            <p style="font-size: 15px;">Stokzone Connector, Odoo'yu tek tıkla Stokzone'a bağlar. Modül en az yetkili, parolasız bir API
-                kullanıcısı oluşturur; anahtar yalnız sunucudan sunucuya, HTTPS ile Stokzone'a gider. Bağlantıyı Stokzone'da
-                Odoo adresini görerek siz onaylarsınız. İsteğe bağlı anlık bildirimler (sipariş, stok, fiyat) imzalıdır ve
-                yalnız kayıt kimliği içerir. Modül kaldırılınca tüm anahtarlar iptal edilir. Odoo.sh ve kendi sunucunuzda
-                çalışır; Odoo Online üçüncü taraf modül desteklemez.</p>
+    <!-- FAQ -->
+    <div class="row" style="margin-top: 28px;">
+        <div class="col-md-12">
+            <h2 style="font-weight: 800; font-size: 28px; color: #0b1414; border-left: 6px solid #00fdc7; padding-left: 12px;">Frequently asked questions</h2>
+            <p style="font-weight: 800; font-size: 16px; margin-top: 16px; margin-bottom: 4px;">Do I need a Stokzone account?</p>
+            <p style="font-size: 15px; color: #3a4446;">Yes. The module is free; it connects Odoo to your Stokzone account, which is a separate subscription.</p>
+            <p style="font-weight: 800; font-size: 16px; margin-bottom: 4px;">Does it work on Odoo Online?</p>
+            <p style="font-size: 15px; color: #3a4446;">Not as a module &mdash; Odoo Online does not allow third-party modules. Connect with an API key from the Stokzone panel (see above).</p>
+            <p style="font-weight: 800; font-size: 16px; margin-bottom: 4px;">Will Stokzone change my prices or stock?</p>
+            <p style="font-weight: 400; font-size: 15px; color: #3a4446;">Only what you allow in Stokzone. Stock is read and written only in the warehouse you choose; price and content writing can be switched off per field.</p>
+            <p style="font-weight: 800; font-size: 16px; margin-bottom: 4px;">My Odoo uses a currency other than the Stokzone one. What happens?</p>
+            <p style="font-size: 15px; color: #3a4446;">Imported prices keep their own currency and Stokzone shows the converted amount with the exchange-rate source and date. Prices in a different currency are never written back to Odoo as if they were the same currency.</p>
+            <p style="font-weight: 800; font-size: 16px; margin-bottom: 4px;">What happens when I uninstall?</p>
+            <p style="font-size: 15px; color: #3a4446;">Every Stokzone API key is revoked, the bot user is archived and the module settings are removed. Your Odoo data stays untouched.</p>
+            <p style="font-weight: 800; font-size: 16px; margin-bottom: 4px;">Do I need real-time notifications?</p>
+            <p style="font-size: 15px; color: #3a4446;">No. Without them Stokzone still synchronizes periodically; notifications only make changes arrive faster.</p>
         </div>
     </div>
 
-    <div class="row">
-        <div class="col-md-12 text-center" style="padding-top: 16px; padding-bottom: 32px;">
-            <p style="font-size: 15px;">Support: <a href="mailto:hello@stokzone.com">hello@stokzone.com</a></p>
+    <!-- SUPPORT -->
+    <div class="row" style="margin-top: 20px; background-color: #0b1414; padding: 26px 20px;">
+        <div class="col-md-12 text-center">
+            <h2 style="color: #f2f3f3; font-weight: 800; font-size: 24px;">Support</h2>
+            <p style="color: #b4bdbd; font-size: 16px; margin-bottom: 4px;">Questions or a demo? Write to <a href="mailto:hello@stokzone.com" style="color: #00fdc7; font-weight: 700;">hello@stokzone.com</a> or use <b style="color: #f2f3f3;">Live Preview</b> above to book a meeting.</p>
+        </div>
+    </div>
+
+    <!-- TURKCE -->
+    <div class="row" style="margin-top: 28px; border-top: 4px solid #00fdc7; padding-top: 16px;">
+        <div class="col-md-12">
+            <h2 style="font-weight: 800; font-size: 24px; color: #0b1414;">T&#252;rk&#231;e &#246;zet</h2>
+            <p style="font-size: 15px; color: #3a4446;">Stokzone Connector, Odoo'yu tek t&#305;kla Stokzone'a ba&#287;lar; pazaryeri ve e-ticaret sipari&#351;leri, stok ve fiyat tek ak&#305;&#351;ta y&#246;netilir.
+                Mod&#252;l en az yetkili, parolas&#305;z bir API kullan&#305;c&#305;s&#305; olu&#351;turur; anahtar elle kopyalanmaz, yaln&#305;z sunucudan sunucuya HTTPS ile gider ve 60 g&#252;nde bir kendili&#287;inden yenilenir.
+                Ba&#287;lant&#305;y&#305; Stokzone'da Odoo adresini, veritaban&#305;n&#305; ve &#351;irketi g&#246;rerek siz onaylars&#305;n&#305;z.</p>
+            <p style="font-weight: 800; font-size: 16px; margin-bottom: 4px;">Nas&#305;l ba&#287;lan&#305;r?</p>
+            <ol style="font-size: 15px; color: #3a4446;">
+                <li>Mod&#252;l&#252; kurun; <b>Ayarlar &gt; Stokzone</b> ekran&#305;nda veri payla&#351;&#305;m&#305;n&#305; i&#351;aretleyin, depoyu se&#231;in ve <b>Connect to Stokzone</b> d&#252;&#287;mesine bas&#305;n.</li>
+                <li>Stokzone a&#231;&#305;l&#305;r; Odoo adresini kontrol edip kutuyu i&#351;aretleyin ve <b>Bu Odoo'yu ba&#287;la</b> deyin.</li>
+                <li>Durum panelinde ba&#287;lant&#305;y&#305;, gelen &#252;r&#252;n ve sipari&#351;leri g&#246;r&#252;n; isterseniz anl&#305;k bildirimleri a&#231;&#305;n.</li>
+            </ol>
+            <p style="font-weight: 800; font-size: 16px; margin-bottom: 4px;">Odoo Online kullan&#305;yorsan&#305;z</p>
+            <p style="font-size: 15px; color: #3a4446;">Odoo Online &#252;&#231;&#252;nc&#252; taraf mod&#252;l kabul etmez. Odoo'da profil &gt; <b>Tercihlerim</b> &gt; <b>G&#252;venlik</b> sekmesi &gt; <b>API Anahtar&#305; Ekle</b> ile bir anahtar olu&#351;turun
+                (yaln&#305;z bir kez g&#246;sterilir), sonra Stokzone'da <b>Entegrasyonlar &gt; E-ticaret &gt; Odoo &gt; Ba&#287;lan</b> ekran&#305;na Odoo adresini, veritaban&#305;n&#305;, kullan&#305;c&#305; e-postas&#305;n&#305; ve anahtar&#305; girin.</p>
+            <p style="font-size: 15px; color: #3a4446;">Gizlilik politikas&#305;: stokzone.com/gizlilik &middot; Destek: <a href="mailto:hello@stokzone.com">hello@stokzone.com</a></p>
         </div>
     </div>
 </section>

@@ -10,6 +10,7 @@
     "license": "LGPL-3",
     "depends": ["stokzone_connector", "stock"],
     "data": ["views/res_config_settings_views.xml"],
+    "images": ["static/description/banner.png"],
     "auto_install": True,
     "installable": True,
 }
