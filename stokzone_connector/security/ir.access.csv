@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_stokzone_connector_log_system,stokzone.connector.log system,stokzone.connector.log,base.group_system,crud,
+access_stokzone_connector_queue_system,stokzone.connector.queue system,stokzone.connector.queue,base.group_system,crud,
+access_stokzone_product_template_writer,product.template stokzone writer,product.template,stokzone_connector.group_stokzone_product_writer,ru,
+access_stokzone_product_product_writer,product.product stokzone writer,product.product,stokzone_connector.group_stokzone_product_writer,ru,
+access_stokzone_ptav_writer,product.template.attribute.value stokzone writer,product.template.attribute.value,stokzone_connector.group_stokzone_product_writer,ru,

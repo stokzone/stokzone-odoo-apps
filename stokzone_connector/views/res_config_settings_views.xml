@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_stokzone" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.stokzone_connector</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Stokzone" string="Stokzone" name="stokzone_connector" groups="base.group_system">
+                    <block title="Connection" name="stokzone_connection_block">
+                        <setting id="stokzone_status" string="Status"
+                                 help="Stokzone imports orders and keeps stock and prices in sync through a dedicated API user.">
+                            <div class="mt-2">
+                                <field name="stokzone_state" readonly="1"
+                                       decoration-success="stokzone_state == 'connected'"
+                                       decoration-warning="stokzone_state == 'pending'"
+                                       widget="badge"/>
+                            </div>
+                            <div class="mt-2" invisible="not stokzone_connected_at">
+                                <span class="text-muted">Connected on </span>
+                                <field name="stokzone_connected_at" readonly="1" class="oe_inline"/>
+                            </div>
+                            <div class="mt-1" invisible="not stokzone_bot_login">
+                                <span class="text-muted">API user </span>
+                                <field name="stokzone_bot_login" readonly="1" class="oe_inline"/>
+                            </div>
+                            <div class="mt-3">
+                                <button name="action_stokzone_connect" type="object" class="btn-primary"
+                                        string="Connect to Stokzone"
+                                        invisible="stokzone_state == 'connected'"/>
+                                <button name="action_stokzone_connect" type="object" class="btn-secondary"
+                                        string="Reconnect"
+                                        invisible="stokzone_state != 'connected'"/>
+                                <button name="action_stokzone_rotate" type="object" class="btn-link"
+                                        string="Rotate API key and secret"
+                                        invisible="stokzone_state != 'connected'"/>
+                                <button name="action_stokzone_disconnect" type="object" class="btn-link text-danger"
+                                        string="Disconnect"
+                                        invisible="stokzone_state == 'disconnected'"
+                                        confirm="Stokzone will stop synchronizing this database and its API key will be revoked. Continue?"/>
+                            </div>
+                        </setting>
+                        <setting id="stokzone_consent" string="Data sharing"
+                                 help="Required before connecting. Stokzone reads and updates sales orders, products, prices, stock and invoices through the API user created by this module. Notifications only contain record identifiers.">
+                            <field name="stokzone_consent"/>
+                        </setting>
+                        <setting id="stokzone_events" string="Real-time notifications"
+                                 help="Notify Stokzone right away when an order is confirmed or cancelled, stock changes or a price changes. Without notifications Stokzone still synchronizes periodically.">
+                            <field name="stokzone_events_enabled"/>
+                            <div class="mt-2" invisible="not stokzone_events_enabled or stokzone_state != 'connected'">
+                                <button name="action_stokzone_test" type="object" class="btn-link"
+                                        string="Send a test notification"/>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="What Stokzone will use" name="stokzone_check_block">
+                        <setting id="stokzone_company" string="Company"
+                                 help="The connection uses the company selected in the top bar.">
+                            <field name="company_id" readonly="1" options="{'no_open': True}"/>
+                        </setting>
+                        <setting id="stokzone_currency" string="Currency and pricelist">
+                            <field name="stokzone_currency_id" readonly="1" options="{'no_open': True}"/>
+                            <div class="text-muted mt-1"><field name="stokzone_pricelist_warning" readonly="1"/></div>
+                        </setting>
+                        <setting id="stokzone_vat" string="Tax mode"
+                                 help="Read from the company's default sales tax. Stokzone converts prices with it.">
+                            <field name="stokzone_vat_mode" readonly="1"/>
+                        </setting>
+                    </block>
+                    <block title="Synchronization" name="stokzone_sync_block">
+                        <setting id="stokzone_sync_status" string="Last activity">
+                            <div><span class="text-muted">Last report from Stokzone: </span>
+                                <field name="stokzone_last_report" readonly="1" class="oe_inline"/></div>
+                            <div><span class="text-muted">Last notification delivered: </span>
+                                <field name="stokzone_last_event_ok" readonly="1" class="oe_inline"/></div>
+                            <div invisible="not stokzone_last_error" class="text-danger">
+                                <field name="stokzone_last_error" readonly="1"/></div>
+                            <div class="mt-1"><span class="text-muted">Pending / failed notifications: </span>
+                                <field name="stokzone_pending_count" readonly="1" class="oe_inline"/> /
+                                <field name="stokzone_failed_count" readonly="1" class="oe_inline"/></div>
+                            <div class="mt-2">
+                                <button name="%(stokzone_connector.stokzone_connector_queue_action)d" type="action"
+                                        class="btn-link" string="Notifications"/>
+                                <button name="%(stokzone_connector.stokzone_connector_log_action)d" type="action"
+                                        class="btn-link" string="Log"/>
+                                <field name="stokzone_panel_url" widget="url" readonly="1"
+                                       text="Open Stokzone" class="ms-2"/>
+                            </div>
+                        </setting>
+                        <setting id="stokzone_addresses" string="Addresses"
+                                 help="Change only if your Odoo is reached through a different public address.">
+                            <div class="row mt-2">
+                                <label for="stokzone_odoo_url" class="col-lg-5 o_light_label"/>
+                                <field name="stokzone_odoo_url" placeholder="https://erp.example.com"/>
+                            </div>
+                            <div class="row">
+                                <label for="stokzone_api_url" class="col-lg-5 o_light_label"/>
+                                <field name="stokzone_api_url"/>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

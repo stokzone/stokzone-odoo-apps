@@ -1,0 +1,42 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* stokzone_connector_stock
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Stokzone Connector\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: stokzone_connector_stock
+#: model:ir.model,name:stokzone_connector_stock.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: stokzone_connector_stock
+#: model:ir.model,name:stokzone_connector_stock.model_stock_quant
+msgid "Quants"
+msgstr ""
+
+#. module: stokzone_connector_stock
+#: model:ir.model.fields,help:stokzone_connector_stock.field_res_config_settings__stokzone_warehouse_id
+msgid "Stock is read and written only in this warehouse's stock location. You can change it later in Stokzone."
+msgstr "Stok yalnız bu deponun stok konumunda okunur ve yazılır. Daha sonra Stokzone'dan değiştirebilirsiniz."
+
+#. module: stokzone_connector_stock
+#: model_terms:ir.ui.view,arch_db:stokzone_connector_stock.res_config_settings_view_form_stokzone_stock
+msgid "Stock is read and written only in this warehouse. You can change it later in Stokzone."
+msgstr "Stok yalnız bu depoda okunur ve yazılır. Daha sonra Stokzone'dan değiştirebilirsiniz."
+
+#. module: stokzone_connector_stock
+#: model:ir.model.fields,field_description:stokzone_connector_stock.field_res_config_settings__stokzone_warehouse_id
+msgid "Stokzone warehouse"
+msgstr "Stokzone deposu"
+
+#. module: stokzone_connector_stock
+#: model_terms:ir.ui.view,arch_db:stokzone_connector_stock.res_config_settings_view_form_stokzone_stock
+msgid "Warehouse"
+msgstr "Depo"

@@ -1,0 +1,25 @@
+# -*- coding: utf-8 -*-
+# Part of Stokzone Connector. License LGPL-3 (see LICENSE file).
+{
+    "name": "Stokzone Connector",
+    "summary": "Connect Odoo to Stokzone in one click: least-privilege API key, "
+               "signed real-time events and a sync status panel.",
+    "version": "20.0.1.0.0",
+    "category": "Sales/Sales",
+    "author": "Stokzone",
+    "website": "https://stokzone.com",
+    "license": "LGPL-3",
+    "depends": ["base_setup", "sale"],
+    "external_dependencies": {"python": ["requests"]},
+    "data": [
+        "security/stokzone_groups.xml",
+        "security/ir.access.csv",
+        "data/ir_cron.xml",
+        "views/stokzone_log_views.xml",
+        "views/res_config_settings_views.xml",
+    ],
+    "images": ["static/description/banner.png"],
+    "uninstall_hook": "uninstall_hook",
+    "application": False,
+    "installable": True,
+}
