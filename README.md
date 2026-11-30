@@ -7,7 +7,11 @@ Connect your Odoo database to [Stokzone](https://stokzone.com) (multi-channel or
 * Sends HMAC-SHA256 signed change notifications (order confirmed/cancelled, stock, price) that contain only record identifiers.
 * Revokes every key and archives the bot user on disconnect or uninstall.
 
-Modules: `stokzone_connector` (depends on `sale`) and `stokzone_connector_stock` (installed automatically when Inventory is installed).
+Modules:
+
+* `stokzone_connector` (depends on `sale`): connection, API key and signed order/price notifications.
+* `stokzone_connector_stock` (installed automatically when Inventory is installed): stock change notifications.
+* `stokzone_connector_website` (installed automatically when eCommerce / `website_sale` is installed): lets the Stokzone bot user keep the eCommerce image gallery in the order set in Stokzone.
 
 Odoo Online (SaaS) does not allow third-party modules; there, connect with an API key from the Stokzone panel.
 
