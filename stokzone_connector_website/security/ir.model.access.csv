@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stokzone_product_image_writer,product.image stokzone writer,website_sale.model_product_image,stokzone_connector.group_stokzone_product_writer,1,1,1,1
