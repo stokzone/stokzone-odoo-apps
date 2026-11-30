@@ -18,7 +18,9 @@
         "views/stokzone_log_views.xml",
         "views/res_config_settings_views.xml",
     ],
-    "images": ["static/description/banner.png"],
+    "images": ["static/description/banner.png", "static/description/main_screenshot.png"],
+    # Odoo Apps Store "Live Preview" button (apps.odoo.com; not in the framework manifest reference).
+    "live_test_url": "https://stokzone.com/en/book-a-meeting",
     "uninstall_hook": "uninstall_hook",
     "application": False,
     "installable": True,
