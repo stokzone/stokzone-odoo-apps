@@ -1,0 +1,689 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* stokzone_connector
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Stokzone Connector\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/res_config_settings.py:0
+msgid "%(pl)s (%(cur)s) - matches the company currency."
+msgstr "%(pl)s (%(cur)s) - şirket para birimiyle aynı."
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "<span class=\"text-muted\">API user </span>"
+msgstr "<span class=\"text-muted\">API kullanıcısı </span>"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "<span class=\"text-muted\">Connected on </span>"
+msgstr "<span class=\"text-muted\">Bağlantı tarihi </span>"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "<span class=\"text-muted\">Last notification delivered: </span>"
+msgstr "<span class=\"text-muted\">Son iletilen bildirim: </span>"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "<span class=\"text-muted\">Last report from Stokzone: </span>"
+msgstr "<span class=\"text-muted\">Stokzone'dan son rapor: </span>"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "<span class=\"text-muted\">Pending / failed notifications: </span>"
+msgstr "<span class=\"text-muted\">Bekleyen / başarısız bildirim: </span>"
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/res_config_settings.py:0
+msgid "A new API key and signing secret were sent to Stokzone; the old key was revoked."
+msgstr "Stokzone'a yeni API anahtarı ve imza sırrı gönderildi; eski anahtar iptal edildi."
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_connector.py:0
+msgid "API key rotated; %s old key(s) revoked."
+msgstr "API anahtarı yenilendi; %s eski anahtar iptal edildi."
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_res_config_settings__stokzone_bot_login
+msgid "API user"
+msgstr "API kullanıcısı"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Addresses"
+msgstr "Adresler"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_stokzone_connector_queue__attempts
+msgid "Attempts"
+msgstr "Deneme"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Change only if your Odoo is reached through a different public address."
+msgstr "Yalnız Odoo'nuza farklı bir genel adresten erişiliyorsa değiştirin."
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Company"
+msgstr "Şirket"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_res_config_settings__stokzone_currency_id
+msgid "Company currency"
+msgstr "Şirket para birimi"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Connect to Stokzone"
+msgstr "Stokzone'a bağlan"
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/res_config_settings.py:0
+#: code:addons/stokzone_connector/models/stokzone_connector.py:0
+msgid "Connect to Stokzone first."
+msgstr "Önce Stokzone'a bağlanın."
+
+#. module: stokzone_connector
+#: model:ir.model.fields.selection,name:stokzone_connector.selection__res_config_settings__stokzone_state__connected
+msgid "Connected"
+msgstr "Bağlı"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_res_config_settings__stokzone_connected_at
+msgid "Connected on"
+msgstr "Bağlantı tarihi"
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_log.py:0
+msgid "Connected to Stokzone."
+msgstr "Stokzone'a bağlandı."
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Connection"
+msgstr "Bağlantı"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.stokzone_connector_queue_view_list
+msgid "Created"
+msgstr "Oluşturulma"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_stokzone_connector_log__create_uid
+#: model:ir.model.fields,field_description:stokzone_connector.field_stokzone_connector_queue__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_stokzone_connector_log__create_date
+#: model:ir.model.fields,field_description:stokzone_connector.field_stokzone_connector_queue__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Currency and pricelist"
+msgstr "Para birimi ve fiyat listesi"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Data sharing"
+msgstr "Veri paylaşımı"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.stokzone_connector_log_view_list
+msgid "Date"
+msgstr "Tarih"
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/res_config_settings.py:0
+msgid "Default pricelist %(pl)s is in %(cur)s, company currency is %(cc)s."
+msgstr "Varsayılan fiyat listesi %(pl)s %(cur)s cinsinden, şirket para birimi %(cc)s."
+
+#. module: stokzone_connector
+#: model:ir.model.fields.selection,name:stokzone_connector.selection__stokzone_connector_queue__state__done
+msgid "Delivered"
+msgstr "İletildi"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Disconnect"
+msgstr "Bağlantıyı kes"
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_connector.py:0
+msgid "Disconnected (%s); %s API key(s) revoked."
+msgstr "Bağlantı kesildi (%s); %s API anahtarı iptal edildi."
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/res_config_settings.py:0
+msgid "Disconnected. %s API key(s) revoked."
+msgstr "Bağlantı kesildi. %s API anahtarı iptal edildi."
+
+#. module: stokzone_connector
+#: model:ir.model.fields.selection,name:stokzone_connector.selection__stokzone_connector_log__level__error
+msgid "Error"
+msgstr "Hata"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_stokzone_connector_queue__event
+msgid "Event"
+msgstr "Olay"
+
+#. module: stokzone_connector
+#: model:ir.model.fields.selection,name:stokzone_connector.selection__stokzone_connector_queue__state__failed
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.stokzone_connector_queue_view_search
+msgid "Failed"
+msgstr "Başarısız"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_res_config_settings__stokzone_failed_count
+msgid "Failed notifications"
+msgstr "Başarısız bildirimler"
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_connector.py:0
+msgid "Handshake accepted. Finish the connection in Stokzone (code valid for %s minutes)."
+msgstr "Stokzone isteği kabul etti. Bağlantıyı Stokzone'da tamamlayın (kod %s dakika geçerli)."
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_connector.py:0
+msgid "Handshake refused: %s"
+msgstr "Stokzone isteği reddetti: %s"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_res_config_settings__stokzone_consent
+msgid "I agree to share data with Stokzone"
+msgstr "Stokzone ile veri paylaşımını kabul ediyorum"
+
+#. module: stokzone_connector
+#: model:ir.model.fields.selection,name:stokzone_connector.selection__stokzone_connector_log__level__info
+msgid "Info"
+msgstr "Bilgi"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_stokzone_connector_queue__last_error
+msgid "Last Error"
+msgstr "Son hata"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_stokzone_connector_log__write_uid
+#: model:ir.model.fields,field_description:stokzone_connector.field_stokzone_connector_queue__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_stokzone_connector_log__write_date
+#: model:ir.model.fields,field_description:stokzone_connector.field_stokzone_connector_queue__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Last activity"
+msgstr "Son etkinlik"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_res_config_settings__stokzone_last_error
+msgid "Last error"
+msgstr "Son hata"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_res_config_settings__stokzone_last_event_ok
+msgid "Last notification delivered"
+msgstr "Son iletilen bildirim"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_res_config_settings__stokzone_last_report
+msgid "Last report from Stokzone"
+msgstr "Stokzone'dan son rapor"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_stokzone_connector_log__level
+msgid "Level"
+msgstr "Düzey"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Log"
+msgstr "Kayıt"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_stokzone_connector_log__message
+msgid "Message"
+msgstr "Mesaj"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_stokzone_connector_queue__next_try
+msgid "Next Try"
+msgstr "Sonraki deneme"
+
+#. module: stokzone_connector
+#: model:ir.model.fields.selection,name:stokzone_connector.selection__res_config_settings__stokzone_vat_mode__unknown
+msgid "No default sales tax"
+msgstr "Varsayılan satış vergisi yok"
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/res_config_settings.py:0
+msgid "No pricelist: the product sales price is used."
+msgstr "Fiyat listesi yok: ürünün satış fiyatı kullanılır."
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_log.py:0
+msgid "Not allowed."
+msgstr "İzin verilmiyor."
+
+#. module: stokzone_connector
+#: model:ir.model.fields.selection,name:stokzone_connector.selection__res_config_settings__stokzone_state__disconnected
+msgid "Not connected"
+msgstr "Bağlı değil"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.stokzone_connector_queue_view_search
+msgid "Not delivered"
+msgstr "İletilmedi"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Notifications"
+msgstr "Bildirimler"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,help:stokzone_connector.field_res_config_settings__stokzone_events_enabled
+msgid "Notify Stokzone immediately when an order is confirmed or cancelled, stock changes or a price changes. Without it Stokzone still synchronizes periodically."
+msgstr "Sipariş onaylandığında veya iptal edildiğinde, stok ya da fiyat değiştiğinde Stokzone'a hemen haber verir. Kapalıyken Stokzone yine düzenli aralıklarla eşitler."
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Notify Stokzone right away when an order is confirmed or cancelled, stock changes or a price changes. Without notifications Stokzone still synchronizes periodically."
+msgstr "Sipariş onaylandığında veya iptal edildiğinde, stok ya da fiyat değiştiğinde Stokzone'a hemen haber verir. Bildirim olmadan da Stokzone düzenli aralıklarla eşitler."
+
+#. module: stokzone_connector
+#: model:ir.model.fields.selection,name:stokzone_connector.selection__stokzone_connector_log__source__odoo
+msgid "Odoo"
+msgstr ""
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_res_config_settings__stokzone_odoo_url
+msgid "Odoo address for Stokzone"
+msgstr "Stokzone'un erişeceği Odoo adresi"
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_connector.py:0
+msgid "Only administrators can connect Stokzone."
+msgstr "Stokzone'u yalnız yöneticiler bağlayabilir."
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/res_config_settings.py:0
+msgid "Only administrators can disconnect Stokzone."
+msgstr "Stokzone bağlantısını yalnız yöneticiler kesebilir."
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_connector.py:0
+msgid "Only administrators can rotate the key."
+msgstr "Anahtarı yalnız yöneticiler yenileyebilir."
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Open Stokzone"
+msgstr "Stokzone'u aç"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_stokzone_connector_queue__payload
+msgid "Payload"
+msgstr ""
+
+#. module: stokzone_connector
+#: model:ir.model.fields.selection,name:stokzone_connector.selection__stokzone_connector_queue__state__pending
+msgid "Pending"
+msgstr "Bekliyor"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_res_config_settings__stokzone_pending_count
+msgid "Pending notifications"
+msgstr "Bekleyen bildirimler"
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_connector.py:0
+msgid "Please confirm the data sharing consent before connecting."
+msgstr "Bağlanmadan önce veri paylaşımı onayını işaretleyin."
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_res_config_settings__stokzone_pricelist_warning
+msgid "Pricelist"
+msgstr "Fiyat listesi"
+
+#. module: stokzone_connector
+#: model:ir.model,name:stokzone_connector.model_product_template
+msgid "Product"
+msgstr ""
+
+#. module: stokzone_connector
+#: model:ir.model.fields,help:stokzone_connector.field_res_config_settings__stokzone_odoo_url
+msgid "Public address Stokzone uses to reach this Odoo. Leave empty to use the web base URL."
+msgstr "Stokzone'un bu Odoo'ya ulaşacağı genel adres. Boş bırakılırsa web taban adresi kullanılır."
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Read from the company's default sales tax. Stokzone converts prices with it."
+msgstr "Şirketin varsayılan satış vergisinden okunur. Stokzone fiyatları buna göre çevirir."
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_res_config_settings__stokzone_events_enabled
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Real-time notifications"
+msgstr "Anlık bildirimler"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Reconnect"
+msgstr "Yeniden bağlan"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Required before connecting. Stokzone reads and updates sales orders, products, prices, stock and invoices through the API user created by this module. Notifications only contain record identifiers."
+msgstr "Bağlanmadan önce gereklidir. Stokzone, bu modülün oluşturduğu API kullanıcısıyla satış siparişlerini, ürünleri, fiyatları, stoğu ve faturaları okur ve günceller. Bildirimler yalnız kayıt kimliklerini içerir."
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_stokzone_connector_queue__res_id
+msgid "Res"
+msgstr ""
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_stokzone_connector_queue__res_model
+msgid "Res Model"
+msgstr ""
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.stokzone_connector_queue_view_list
+msgid "Retry"
+msgstr "Yeniden dene"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Rotate API key and secret"
+msgstr "API anahtarını ve imza sırrını yenile"
+
+#. module: stokzone_connector
+#: model:ir.model,name:stokzone_connector.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: stokzone_connector
+#: model:ir.model.fields.selection,name:stokzone_connector.selection__res_config_settings__stokzone_vat_mode__excluded
+msgid "Sales prices exclude tax"
+msgstr "Satış fiyatları KDV hariç"
+
+#. module: stokzone_connector
+#: model:ir.model.fields.selection,name:stokzone_connector.selection__res_config_settings__stokzone_vat_mode__included
+msgid "Sales prices include tax"
+msgstr "Satış fiyatları KDV dahil"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Send a test notification"
+msgstr "Test bildirimi gönder"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_stokzone_connector_queue__sent_at
+msgid "Sent At"
+msgstr "Gönderilme"
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_connector.py:0
+msgid "Set the Odoo address Stokzone should use."
+msgstr "Stokzone'un kullanacağı Odoo adresini girin."
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_stokzone_connector_log__source
+msgid "Source"
+msgstr "Kaynak"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_stokzone_connector_queue__state
+msgid "State"
+msgstr "Durum"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_res_config_settings__stokzone_state
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Status"
+msgstr "Durum"
+
+#. module: stokzone_connector
+#: model:ir.model.fields.selection,name:stokzone_connector.selection__stokzone_connector_log__source__stokzone
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Stokzone"
+msgstr ""
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_res_config_settings__stokzone_api_url
+msgid "Stokzone API address"
+msgstr "Stokzone API adresi"
+
+#. module: stokzone_connector
+#: model:ir.model,name:stokzone_connector.model_stokzone_connector
+msgid "Stokzone Connector"
+msgstr ""
+
+#. module: stokzone_connector
+#: model:ir.model,name:stokzone_connector.model_stokzone_connector_queue
+msgid "Stokzone Connector Event Queue"
+msgstr ""
+
+#. module: stokzone_connector
+#: model:ir.actions.act_window,name:stokzone_connector.stokzone_connector_log_action
+#: model:ir.model,name:stokzone_connector.model_stokzone_connector_log
+msgid "Stokzone Connector Log"
+msgstr ""
+
+#. module: stokzone_connector
+#: model:ir.actions.server,name:stokzone_connector.ir_cron_stokzone_send_ir_actions_server
+msgid "Stokzone Connector: deliver notifications"
+msgstr "Stokzone Connector: bildirimleri ilet"
+
+#. module: stokzone_connector
+#: model:ir.actions.act_window,name:stokzone_connector.stokzone_connector_queue_action
+msgid "Stokzone Notifications"
+msgstr "Stokzone bildirimleri"
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/res_config_settings.py:0
+msgid "Stokzone answered: %s"
+msgstr "Stokzone yanıtı: %s"
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_connector.py:0
+msgid "Stokzone could not be reached. Check the Stokzone API address and your server's internet access."
+msgstr "Stokzone'a ulaşılamadı. Stokzone API adresini ve sunucunuzun internet erişimini kontrol edin."
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/res_config_settings.py:0
+#: code:addons/stokzone_connector/models/stokzone_connector.py:0
+msgid "Stokzone could not be reached: %s"
+msgstr "Stokzone'a ulaşılamadı: %s"
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_connector.py:0
+msgid "Stokzone did not accept the new key: %s"
+msgstr "Stokzone yeni anahtarı kabul etmedi: %s"
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/res_config_settings.py:0
+msgid "Stokzone did not return a connection address."
+msgstr "Stokzone bir bağlantı adresi döndürmedi."
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_log.py:0
+msgid "Stokzone ended the connection."
+msgstr "Stokzone bağlantıyı sonlandırdı."
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_connector.py:0
+msgid "Stokzone has not enabled module connections for this address yet."
+msgstr "Stokzone bu adres için modül bağlantısını henüz açmadı."
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Stokzone imports orders and keeps stock and prices in sync through a dedicated API user."
+msgstr "Stokzone, size özel bir API kullanıcısıyla siparişleri alır, stok ve fiyatları eşitler."
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_connector.py:0
+msgid "Stokzone is not connected yet."
+msgstr "Stokzone henüz bağlı değil."
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_res_config_settings__stokzone_panel_url
+msgid "Stokzone panel"
+msgstr "Stokzone paneli"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,help:stokzone_connector.field_res_config_settings__stokzone_consent
+msgid "Stokzone reads and updates sales orders, products, prices, stock and invoices of this database through a dedicated API user. Change notifications contain only record identifiers."
+msgstr "Stokzone, size özel bir API kullanıcısıyla bu veritabanının satış siparişlerini, ürünlerini, fiyatlarını, stoğunu ve faturalarını okur ve günceller. Değişiklik bildirimleri yalnız kayıt kimliklerini içerir."
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_connector.py:0
+msgid "Stokzone refused the connection: %s"
+msgstr "Stokzone bağlantıyı reddetti: %s"
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_log.py:0
+msgid "Stokzone synchronization failed."
+msgstr "Stokzone eşitlemesi başarısız."
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_log.py:0
+msgid "Stokzone synchronization succeeded."
+msgstr "Stokzone eşitlemesi başarılı."
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Stokzone will stop synchronizing this database and its API key will be revoked. Continue?"
+msgstr "Stokzone bu veritabanını eşitlemeyi bırakacak ve API anahtarı iptal edilecek. Devam edilsin mi?"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Synchronization"
+msgstr "Eşitleme"
+
+#. module: stokzone_connector
+#: model:ir.model.fields,field_description:stokzone_connector.field_res_config_settings__stokzone_vat_mode
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "Tax mode"
+msgstr "Vergi modu"
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/res_config_settings.py:0
+msgid "Test notification delivered to Stokzone."
+msgstr "Test bildirimi Stokzone'a iletildi."
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_connector.py:0
+msgid "The Stokzone bot user is missing. Connect again."
+msgstr "Stokzone bot kullanıcısı bulunamadı. Yeniden bağlanın."
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "The connection uses the company selected in the top bar."
+msgstr "Bağlantı üst çubukta seçili şirketi kullanır."
+
+#. module: stokzone_connector
+#: model:ir.model.fields.selection,name:stokzone_connector.selection__res_config_settings__stokzone_state__pending
+msgid "Waiting for confirmation in Stokzone"
+msgstr "Stokzone'da onay bekleniyor"
+
+#. module: stokzone_connector
+#: model:ir.model.fields.selection,name:stokzone_connector.selection__stokzone_connector_log__level__warning
+msgid "Warning"
+msgstr "Uyarı"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "What Stokzone will use"
+msgstr "Stokzone'un kullanacakları"
+
+#. module: stokzone_connector
+#: model_terms:ir.ui.view,arch_db:stokzone_connector.res_config_settings_view_form_stokzone
+msgid "https://erp.example.com"
+msgstr ""
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_connector.py:0
+msgid "The Stokzone API address must start with https://"
+msgstr "Stokzone API adresi https:// ile başlamalıdır"
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/res_config_settings.py:0
+msgid "Only administrators can send a test notification."
+msgstr "Test bildirimini yalnız yöneticiler gönderebilir."
+
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/res_config_settings.py:0
+msgid "Stokzone returned a connection address outside the Stokzone domain; it was not opened."
+msgstr "Stokzone, Stokzone alan adı dışında bir bağlantı adresi döndürdü; adres açılmadı."
+
+#. module: stokzone_connector
+#. odoo-python
+#: code:addons/stokzone_connector/models/stokzone_connector.py:0
+msgid "Automatic key rotation failed: %s"
+msgstr "Otomatik anahtar yenileme başarısız: %s"
+
+#. module: stokzone_connector
+#: model:res.groups,name:stokzone_connector.group_stokzone_product_writer
+msgid "Stokzone Connector: product price and stock writer"
+msgstr "Stokzone Connector: ürün fiyatı ve stok yazıcı"
+
+#. module: stokzone_connector
+#: model:res.groups,comment:stokzone_connector.group_stokzone_product_writer
+msgid "Granted only to the Stokzone Connector bot user. Do not assign to people."
+msgstr "Yalnız Stokzone Connector bot kullanıcısına verilir. Kişilere atamayın."
+
+#. module: stokzone_connector
+#: model:ir.cron,cron_name:stokzone_connector.ir_cron_stokzone_rotate_key
+msgid "Stokzone Connector: rotate API key before it expires"
+msgstr "Stokzone Connector: API anahtarını süresi dolmadan yenile"

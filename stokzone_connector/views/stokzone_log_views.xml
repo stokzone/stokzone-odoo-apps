@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stokzone_connector_log_view_list" model="ir.ui.view">
+        <field name="name">stokzone.connector.log.list</field>
+        <field name="model">stokzone.connector.log</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false">
+                <field name="create_date" string="Date"/>
+                <field name="source"/>
+                <field name="level" decoration-danger="level == 'error'" decoration-warning="level == 'warning'"/>
+                <field name="message"/>
+            </list>
+        </field>
+    </record>
+    <record id="stokzone_connector_log_action" model="ir.actions.act_window">
+        <field name="name">Stokzone Connector Log</field>
+        <field name="res_model">stokzone.connector.log</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="stokzone_connector_queue_view_list" model="ir.ui.view">
+        <field name="name">stokzone.connector.queue.list</field>
+        <field name="model">stokzone.connector.queue</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false">
+                <field name="create_date" string="Created"/>
+                <field name="event"/>
+                <field name="res_model"/>
+                <field name="res_id"/>
+                <field name="state" decoration-danger="state == 'failed'" decoration-success="state == 'done'"/>
+                <field name="attempts"/>
+                <field name="sent_at"/>
+                <field name="last_error"/>
+                <button name="action_retry" type="object" string="Retry" icon="fa-repeat" invisible="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+    <record id="stokzone_connector_queue_view_search" model="ir.ui.view">
+        <field name="name">stokzone.connector.queue.search</field>
+        <field name="model">stokzone.connector.queue</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="event"/>
+                <filter name="not_done" string="Not delivered" domain="[('state', '!=', 'done')]"/>
+                <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="stokzone_connector_queue_action" model="ir.actions.act_window">
+        <field name="name">Stokzone Notifications</field>
+        <field name="res_model">stokzone.connector.queue</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_not_done': 1}</field>
+    </record>
+</odoo>
