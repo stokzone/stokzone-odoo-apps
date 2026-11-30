@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_stokzone_stock" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.stokzone_connector_stock</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stokzone_connector.res_config_settings_view_form_stokzone"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='stokzone_company']" position="after">
+                <setting id="stokzone_warehouse" string="Warehouse"
+                         help="Stock is read and written only in this warehouse. You can change it later in Stokzone.">
+                    <field name="stokzone_warehouse_id" options="{'no_create': True}"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

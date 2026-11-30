@@ -1,0 +1,15 @@
+# -*- coding: utf-8 -*-
+# Part of Stokzone Connector. License LGPL-3 (see LICENSE file).
+{
+    "name": "Stokzone Connector - Inventory",
+    "summary": "Inventory bridge for Stokzone Connector: warehouse choice and stock change notifications.",
+    "version": "19.0.1.0.0",
+    "category": "Inventory/Inventory",
+    "author": "Stokzone",
+    "website": "https://stokzone.com",
+    "license": "LGPL-3",
+    "depends": ["stokzone_connector", "stock"],
+    "data": ["views/res_config_settings_views.xml"],
+    "auto_install": True,
+    "installable": True,
+}

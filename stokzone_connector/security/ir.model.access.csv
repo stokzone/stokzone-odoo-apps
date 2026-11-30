@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stokzone_connector_log_system,stokzone.connector.log system,model_stokzone_connector_log,base.group_system,1,1,1,1
+access_stokzone_connector_queue_system,stokzone.connector.queue system,model_stokzone_connector_queue,base.group_system,1,1,1,1
+access_stokzone_product_template_writer,product.template stokzone writer,product.model_product_template,stokzone_connector.group_stokzone_product_writer,1,1,0,0
+access_stokzone_product_product_writer,product.product stokzone writer,product.model_product_product,stokzone_connector.group_stokzone_product_writer,1,1,0,0
+access_stokzone_ptav_writer,product.template.attribute.value stokzone writer,product.model_product_template_attribute_value,stokzone_connector.group_stokzone_product_writer,1,1,0,0
