@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_stokzone_product_image_writer,product.image stokzone writer,product.image,stokzone_connector.group_stokzone_product_writer,crud,
