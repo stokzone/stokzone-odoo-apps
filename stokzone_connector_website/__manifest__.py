@@ -6,7 +6,7 @@
     "version": "20.0.1.0.0",
     "category": "Website/Website",
     "author": "Stokzone",
-    "website": "https://stokzone.com",
+    "website": "https://stokzone.com?utm_source=odoo_apps&utm_medium=marketplace&utm_campaign=stokzone_connector_website",
     "license": "LGPL-3",
     "depends": ["stokzone_connector", "website_sale"],
     "data": ["security/ir.access.csv"],

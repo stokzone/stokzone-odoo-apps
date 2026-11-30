@@ -7,7 +7,7 @@
     "version": "20.0.1.0.0",
     "category": "Sales/Sales",
     "author": "Stokzone",
-    "website": "https://stokzone.com",
+    "website": "https://stokzone.com?utm_source=odoo_apps&utm_medium=marketplace&utm_campaign=stokzone_connector",
     "license": "LGPL-3",
     "depends": ["base_setup", "sale"],
     "external_dependencies": {"python": ["requests"]},
@@ -20,7 +20,7 @@
     ],
     "images": ["static/description/banner.png", "static/description/main_screenshot.png"],
     # Odoo Apps Store "Live Preview" button (apps.odoo.com; not in the framework manifest reference).
-    "live_test_url": "https://stokzone.com/en/book-a-meeting",
+    "live_test_url": "https://stokzone.com/en/book-a-meeting?utm_source=odoo_apps&utm_medium=marketplace&utm_campaign=stokzone_connector",
     "uninstall_hook": "uninstall_hook",
     "application": False,
     "installable": True,
