@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Narrow group for the Stokzone bot user only: read + write on products (sales price,
+         storable flag, on-hand quantity without Inventory). No create, no delete. Replaces the
+         broad "Product Creation" / "Sales Administrator" groups older builds granted. -->
+    <record id="group_stokzone_product_writer" model="res.groups">
+        <field name="name">Stokzone Connector: product price and stock writer</field>
+        <field name="comment">Granted only to the Stokzone Connector bot user. Do not assign to people.</field>
+    </record>
+</odoo>
