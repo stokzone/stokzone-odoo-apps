@@ -2,8 +2,9 @@
 # Part of Stokzone Connector. License LGPL-3 (see LICENSE file).
 {
     "name": "Stokzone Connector",
-    "summary": "Connect Odoo to Stokzone in one click: least-privilege API key, "
-               "signed real-time events and a sync status panel.",
+    "summary": "Marketplace, e-commerce, cargo, e-invoice and fulfillment integration for Odoo "
+               "via Stokzone: Trendyol, Hepsiburada, Amazon, Shopify, Yurtici Kargo and more. "
+               "One-click connection with a least-privilege API key and real-time sync.",
     "version": "17.0.1.0.0",
     "category": "Sales/Sales",
     "author": "Stokzone",
