@@ -5,7 +5,7 @@
     "summary": "Marketplace, e-commerce, cargo, e-invoice and fulfillment integration for Odoo "
                "via Stokzone: Trendyol, Hepsiburada, Amazon, Shopify, Yurtici Kargo and more. "
                "One-click connection with a least-privilege API key and real-time sync.",
-    "version": "17.0.1.0.0",
+    "version": "17.0.1.0.1",
     "category": "Sales/Sales",
     "author": "Stokzone",
     "website": "https://stokzone.com?utm_source=odoo_apps&utm_medium=marketplace&utm_campaign=stokzone_connector",
