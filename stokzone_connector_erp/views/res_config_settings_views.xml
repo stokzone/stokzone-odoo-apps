@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_stokzone_erp" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.stokzone_connector_erp</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stokzone_connector.res_config_settings_view_form_stokzone"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='stokzone_connection_block']" position="after">
+                <block title="Management mode" name="stokzone_erp_block">
+                    <setting id="stokzone_erp_mode" string="Who manages what"
+                             help="Stokzone manages (recommended): Stokzone is the centre - it processes marketplace orders and keeps stock and prices; Odoo is a sales channel. Odoo manages: Odoo is the ERP - marketplace orders become Odoo sales orders and Odoo's stock and prices are published to Stokzone. Custom: choose per area.">
+                        <field name="stokzone_erp_mode" widget="radio"/>
+                        <field name="stokzone_erp_orders_effective" invisible="1"/>
+                        <field name="stokzone_erp_stock_effective" invisible="1"/>
+                        <field name="stokzone_erp_price_effective" invisible="1"/>
+                        <div class="mt-2" invisible="stokzone_erp_mode != 'custom'">
+                            <div class="row"><label for="stokzone_erp_auth_orders" class="col-lg-5 o_light_label"/>
+                                <field name="stokzone_erp_auth_orders" class="col-lg-4"/></div>
+                            <div class="row"><label for="stokzone_erp_auth_stock" class="col-lg-5 o_light_label"/>
+                                <field name="stokzone_erp_auth_stock" class="col-lg-4"/></div>
+                            <div class="row"><label for="stokzone_erp_auth_price" class="col-lg-5 o_light_label"/>
+                                <field name="stokzone_erp_auth_price" class="col-lg-4"/></div>
+                        </div>
+                    </setting>
+                    <setting id="stokzone_erp_key" string="Stokzone Web API key"
+                             help="Needed only for the areas Odoo manages. Create it in Stokzone: Settings > API keys (scopes: orders:read, orders:write, inventory:write, prices:write, invoices:write). sk_test_ keys use the Stokzone sandbox."
+                             invisible="not (stokzone_erp_orders_effective or stokzone_erp_stock_effective or stokzone_erp_price_effective)">
+                        <field name="stokzone_erp_api_key" password="True"/>
+                        <div class="text-muted" invisible="not stokzone_erp_environment">
+                            <field name="stokzone_erp_environment" readonly="1"/>
+                        </div>
+                        <button name="action_stokzone_erp_test" type="object" class="btn-link"
+                                string="Test the key" invisible="not stokzone_erp_api_key"/>
+                    </setting>
+                    <setting id="stokzone_erp_orders" string="Orders in Odoo"
+                             help="Marketplace packages become Odoo sales orders (one per package)."
+                             invisible="not stokzone_erp_orders_effective">
+                        <div class="row mt-1"><label for="stokzone_erp_orders_from" class="col-lg-5 o_light_label"/>
+                            <field name="stokzone_erp_orders_from" class="col-lg-6"/></div>
+                        <div class="row"><label for="stokzone_erp_sale_statuses" class="col-lg-5 o_light_label"/>
+                            <field name="stokzone_erp_sale_statuses" class="col-lg-6"/></div>
+                        <div class="row"><label for="stokzone_erp_import_tax_mode" class="col-lg-5 o_light_label"/>
+                            <field name="stokzone_erp_import_tax_mode" class="col-lg-6"/></div>
+                        <div class="row"><label for="stokzone_erp_shipping_product_id" class="col-lg-5 o_light_label"/>
+                            <field name="stokzone_erp_shipping_product_id" class="col-lg-6"/></div>
+                        <div class="row"><label for="stokzone_erp_discount_product_id" class="col-lg-5 o_light_label"/>
+                            <field name="stokzone_erp_discount_product_id" class="col-lg-6"/></div>
+                        <div class="row"><label for="stokzone_erp_store_filter" class="col-lg-5 o_light_label"/>
+                            <field name="stokzone_erp_store_filter" class="col-lg-6"/></div>
+                        <div class="row"><label for="stokzone_erp_operator_id" class="col-lg-5 o_light_label"/>
+                            <field name="stokzone_erp_operator_id" class="col-lg-6"/></div>
+                        <div class="mt-2"><field name="stokzone_erp_auto_confirm"/>
+                            <label for="stokzone_erp_auto_confirm"/></div>
+                        <div><field name="stokzone_erp_auto_cancel"/>
+                            <label for="stokzone_erp_auto_cancel"/></div>
+                        <div><field name="stokzone_erp_send_order_number"/>
+                            <label for="stokzone_erp_send_order_number"/></div>
+                        <div><field name="stokzone_erp_push_shipments"/>
+                            <label for="stokzone_erp_push_shipments"/></div>
+                        <div><field name="stokzone_erp_push_invoices"/>
+                            <label for="stokzone_erp_push_invoices"/></div>
+                        <div class="mt-2">
+                            <button name="%(stokzone_connector_erp.stokzone_erp_order_action)d" type="action"
+                                    class="btn-link" icon="oi-arrow-right" string="Packages"/>
+                            <button name="%(stokzone_connector_erp.stokzone_erp_channel_action)d" type="action"
+                                    class="btn-link" icon="oi-arrow-right" string="Channel profiles"/>
+                            <button name="action_stokzone_erp_recover" type="object" class="btn-link"
+                                    string="Re-read orders from the start date"/>
+                        </div>
+                    </setting>
+                    <setting id="stokzone_erp_stock" string="Stock from Odoo"
+                             help="Free stock (on hand minus reservations) of the Stokzone warehouse is published to Stokzone by Internal Reference = Stokzone SKU. Only changed values are sent."
+                             invisible="not stokzone_erp_stock_effective">
+                        <div class="row"><label for="stokzone_erp_stock_percent" class="col-lg-5 o_light_label"/>
+                            <field name="stokzone_erp_stock_percent" class="col-lg-3"/></div>
+                        <div class="row"><label for="stokzone_erp_stock_reserve" class="col-lg-5 o_light_label"/>
+                            <field name="stokzone_erp_stock_reserve" class="col-lg-3"/></div>
+                    </setting>
+                    <setting id="stokzone_erp_price" string="Prices from Odoo"
+                             help="The pricelist price for one unit (or the sales price) is published to Stokzone. Only changed values are sent."
+                             invisible="not stokzone_erp_price_effective">
+                        <div class="row"><label for="stokzone_erp_pricelist_id" class="col-lg-5 o_light_label"/>
+                            <field name="stokzone_erp_pricelist_id" class="col-lg-6"/></div>
+                        <div class="row"><label for="stokzone_erp_export_tax_mode" class="col-lg-5 o_light_label"/>
+                            <field name="stokzone_erp_export_tax_mode" class="col-lg-6"/></div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
