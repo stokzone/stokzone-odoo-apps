@@ -23,7 +23,7 @@
                         </div>
                     </setting>
                     <setting id="stokzone_erp_key" string="Stokzone Web API key"
-                             help="Needed only for the areas Odoo manages. Create it in Stokzone: Settings > API keys (scopes: orders:read, orders:write, inventory:write, prices:write, invoices:write). sk_test_ keys use the Stokzone sandbox."
+                             help="Needed only for the areas Odoo manages. Create it in Stokzone: Settings > API keys (scopes: products:read, orders:read, orders:write, inventory:write, prices:write, invoices:write). sk_test_ keys use the Stokzone sandbox."
                              invisible="not (stokzone_erp_orders_effective or stokzone_erp_stock_effective or stokzone_erp_price_effective)">
                         <field name="stokzone_erp_api_key" password="True"/>
                         <div class="text-muted" invisible="not stokzone_erp_environment">

@@ -78,7 +78,7 @@ class StokzoneErpSync(models.AbstractModel):
         percent = max(0, min(100, erp._int("stock_percent", 100)))
         reserve = max(0, erp._int("stock_reserve", 0))
         warehouse = self._warehouse()
-        ctx = {"warehouse": warehouse.id} if warehouse else {}
+        ctx = {"warehouse": warehouse.id, "warehouse_id": warehouse.id} if warehouse else {}  # 17: warehouse, 18+: warehouse_id
         values = {}
         for product in products.with_context(**ctx):
             free = max(0.0, product.free_qty)
