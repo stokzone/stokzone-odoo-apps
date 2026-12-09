@@ -66,6 +66,12 @@
                             <label for="stokzone_erp_push_shipments"/></div>
                         <div><field name="stokzone_erp_push_invoices"/>
                             <label for="stokzone_erp_push_invoices"/></div>
+                        <div class="alert alert-info mt-2" role="status" invisible="not stokzone_erp_stokzone_invoices">
+                            Stokzone issues the official e-invoices of your orders, so invoices are not sent
+                            from Odoo (no double invoices). This switches back by itself when e-invoicing is
+                            disconnected in Stokzone.
+                            <div class="text-muted"><field name="stokzone_erp_stokzone_invoices" readonly="1" nolabel="1"/></div>
+                        </div>
                         <div class="mt-2">
                             <button name="%(stokzone_connector_erp.stokzone_erp_order_action)d" type="action"
                                     class="btn-link" icon="oi-arrow-right" string="Packages"/>

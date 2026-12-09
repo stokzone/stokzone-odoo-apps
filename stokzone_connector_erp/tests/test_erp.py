@@ -348,6 +348,17 @@ class TestInvoices(StokzoneErpCase):
         self.assertEqual(len(self.api.called("POST", "/orders/i2/invoices")), 1)
         self.assertIn("KolayBi", move.stokzone_invoice_error)
         self.assertFalse(move.stokzone_invoice_id)
+        erp = self.env["stokzone.erp"]
+        self.assertIn("KolayBi", erp._get("stokzone_invoices"))
+        settings = self.env["res.config.settings"].create({})
+        self.assertIn("KolayBi", settings.stokzone_erp_stokzone_invoices)
+        # E-invoicing disconnected in Stokzone: the next invoice is accepted, the notice goes away.
+        self.api.on("POST", "/orders/i2/invoices", lambda p, k: (201, {"id": "inv-i2"}))
+        move.action_stokzone_resend_invoice()
+        with patch.object(type(move), "_stokzone_pdf", lambda self: b"%PDF-1.4 test"):
+            self.assertEqual(self.env["account.move"]._cron_stokzone_invoices(), 1)
+        self.assertFalse(erp._get("stokzone_invoices"))
+        self.assertFalse(self.env["res.config.settings"].create({}).stokzone_erp_stokzone_invoices)
 
 
 @tagged("post_install", "-at_install", "stokzone")
