@@ -103,8 +103,37 @@ class StokzoneErp(models.AbstractModel):
 
     @api.model
     def _ready(self, area):
-        """True when this area is managed by Odoo AND a key is configured."""
-        return self._odoo_manages(area) and bool(self._get("api_key"))
+        """True when this area is managed by Odoo, a key is configured AND this is the database
+        the connection was set up in (a restored copy / staging database never writes to the
+        live Stokzone account)."""
+        return self._odoo_manages(area) and bool(self._get("api_key")) and self._bound_here()
+
+    @api.model
+    def _db_identity(self):
+        icp = self.env["ir.config_parameter"].sudo()
+        read = getattr(icp, "get_str", None) or icp.get_param  # 20.0: get_str
+        uuid = read("database.uuid") or ""
+        return "%s|%s" % (self.env.cr.dbname, uuid)
+
+    @api.model
+    def _bound_here(self):
+        bound = self._get("bound_db")
+        here = self._db_identity()
+        if bound == here:
+            return True
+        if self._get("copy_warned") != here:
+            self._put("copy_warned", here)
+            self._c()._log("warning", _(
+                "This database is not the one the Stokzone connection was set up in (a copy, a "
+                "test database or a neutralized database). Nothing is sent to Stokzone from here. "
+                "If this IS the live database now, open Settings > Stokzone and press "
+                "'Use this database'."))
+        return False
+
+    @api.model
+    def _bind_here(self):
+        self._put("bound_db", self._db_identity())
+        self._put("copy_warned", False)
 
     @api.model
     def _error_text(self, error):
@@ -156,6 +185,7 @@ class ResConfigSettings(models.TransientModel):
     stokzone_erp_api_key = fields.Char(string="Stokzone Web API key",
                                        config_parameter="stokzone_connector.erp_api_key")
     stokzone_erp_environment = fields.Char(compute="_compute_stokzone_erp", string="Environment")
+    stokzone_erp_is_copy = fields.Boolean(compute="_compute_stokzone_erp")
     stokzone_erp_orders_effective = fields.Boolean(compute="_compute_stokzone_erp")
     stokzone_erp_stock_effective = fields.Boolean(compute="_compute_stokzone_erp")
     stokzone_erp_price_effective = fields.Boolean(compute="_compute_stokzone_erp")
@@ -207,6 +237,9 @@ class ResConfigSettings(models.TransientModel):
         for rec in self:
             env = environment_for(rec.stokzone_erp_api_key)
             rec.stokzone_erp_environment = {"production": _("Production"), "sandbox": _("Sandbox (test)")}.get(env, "")
+            erp = self.env["stokzone.erp"]
+            bound = erp._get("bound_db")
+            rec.stokzone_erp_is_copy = bool(bound) and bound != erp._db_identity()
             mode = rec.stokzone_erp_mode or "stokzone"
             for area in AREAS:
                 value = mode if mode != "custom" else (rec["stokzone_erp_auth_" + area] or "stokzone")
@@ -239,6 +272,8 @@ class ResConfigSettings(models.TransientModel):
             erp._put("cursor_since", False)
             erp._put("cursor_id", False)
         after = erp._authorities()
+        if "odoo" in after.values() and not erp._get("bound_db"):
+            erp._bind_here()  # first set-up: this database becomes the live one
         if before != after or self.env.context.get("stokzone_force_report"):
             erp._report_settings()
 
@@ -252,6 +287,11 @@ class ResConfigSettings(models.TransientModel):
         return {"type": "ir.actions.client", "tag": "display_notification",
                 "params": {"title": "Stokzone", "type": "success",
                            "message": _("The Stokzone Web API key works.")}}
+
+    def action_stokzone_erp_bind_here(self):
+        """The operator confirms this database is the live one (e.g. after moving servers)."""
+        self.env["stokzone.erp"]._bind_here()
+        return {"type": "ir.actions.client", "tag": "reload"}
 
     def action_stokzone_erp_recover(self):
         """Re-read every order changed since the start date (existing records are updated,

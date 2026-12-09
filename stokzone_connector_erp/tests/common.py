@@ -79,6 +79,7 @@ class StokzoneErpCase(TransactionCase):
         put = self.erp._put
         put("mode", mode)
         put("api_key", "sk_test_unit")
+        put("bound_db", self.erp._db_identity())
         put("orders_from", "2026-12-01 00:00:00")
         put("pricelist_id", str(self.pricelist.id))
         put("shipping_product_id", str(self.shipping.id))
