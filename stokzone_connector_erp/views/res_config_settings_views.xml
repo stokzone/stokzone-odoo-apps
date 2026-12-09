@@ -13,6 +13,13 @@
                         <field name="stokzone_erp_orders_effective" invisible="1"/>
                         <field name="stokzone_erp_stock_effective" invisible="1"/>
                         <field name="stokzone_erp_price_effective" invisible="1"/>
+                        <field name="stokzone_erp_is_copy" invisible="1"/>
+                        <div class="alert alert-warning mt-2" role="alert" invisible="not stokzone_erp_is_copy">
+                            This database is a copy of the one connected to Stokzone (test, staging or a
+                            restored backup): nothing is sent to Stokzone from here.
+                            <button name="action_stokzone_erp_bind_here" type="object" class="btn-link"
+                                    string="Use this database" confirm="Only do this if this database is now the live one. Continue?"/>
+                        </div>
                         <div class="mt-2" invisible="stokzone_erp_mode != 'custom'">
                             <div class="row"><label for="stokzone_erp_auth_orders" class="col-lg-5 o_light_label"/>
                                 <field name="stokzone_erp_auth_orders" class="col-lg-4"/></div>

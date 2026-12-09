@@ -39,6 +39,18 @@ class TestManagementMode(StokzoneErpCase):
         self.assertEqual(self.env["stokzone.erp.sync"]._cron_price(), 0)
         self.assertFalse(self.api.called("GET", "/orders"))
 
+    def test_copied_database_never_writes(self):
+        self.configure()
+        self.erp._put("bound_db", "other-db|some-uuid")
+        self.add_stock(4)
+        self.assertFalse(self.env["stokzone.erp.order"]._cron_import())
+        self.assertEqual(self.env["stokzone.erp.sync"]._cron_stock(), 0)
+        self.assertEqual(self.api.calls, [])
+        settings = self.env["res.config.settings"].create({})
+        self.assertTrue(settings.stokzone_erp_is_copy)
+        settings.action_stokzone_erp_bind_here()
+        self.assertTrue(self.erp._bound_here())
+
     def test_unknown_mode_value_falls_back_to_stokzone(self):
         self.configure(mode="custom", auth_orders="something-else")
         self.assertEqual(self.erp._authority("orders"), "stokzone")
