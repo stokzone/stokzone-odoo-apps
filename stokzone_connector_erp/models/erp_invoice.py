@@ -140,6 +140,10 @@ class AccountMove(models.Model):
             except StokzoneApiError as error:
                 if error.code in (429, "network") or (isinstance(error.code, int) and error.code >= 500):
                     break  # retried by the next run
+                if error.code == 409 and getattr(error, "reason", "") == STOKZONE_INVOICES[0]:
+                    # Shown in the settings; cleared as soon as Stokzone accepts an invoice again
+                    # (e-invoicing disconnected in Stokzone).
+                    erp._put("stokzone_invoices", (error.detail or "1")[:250])
                 if error.code == 409 and getattr(error, "reason", "") in STOKZONE_INVOICES:
                     move.stokzone_invoice_error = (_(
                         "Not sent: Stokzone issues the official e-invoice of this order.") + " "
@@ -149,6 +153,8 @@ class AccountMove(models.Model):
                 continue
             move.write({"stokzone_invoice_id": str(result.get("id") or "sent")[:64],
                         "stokzone_invoice_error": False})
+            if erp._get("stokzone_invoices"):
+                erp._put("stokzone_invoices", False)
             sent += 1
         return sent
 
