@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Default team of sales created from Stokzone packages: keeps them apart from website,
+         point of sale and manual sales (Stokzone never reads them back as shop orders). -->
+    <record id="crm_team_stokzone" model="crm.team">
+        <field name="name">Marketplaces (Stokzone)</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <!-- Every job returns at once while its area is managed by Stokzone (the default). -->
+    <record id="ir_cron_stokzone_erp_orders" model="ir.cron">
+        <field name="name">Stokzone Connector: import marketplace orders (Odoo mode)</field>
+        <field name="model_id" ref="model_stokzone_erp_order"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_import()</field>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="ir_cron_stokzone_erp_stock" model="ir.cron">
+        <field name="name">Stokzone Connector: publish Odoo stock (Odoo mode)</field>
+        <field name="model_id" ref="model_stokzone_erp_sync"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_stock()</field>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="ir_cron_stokzone_erp_price" model="ir.cron">
+        <field name="name">Stokzone Connector: publish Odoo prices (Odoo mode)</field>
+        <field name="model_id" ref="model_stokzone_erp_sync"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_price()</field>
+        <field name="interval_number">30</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="ir_cron_stokzone_erp_invoices" model="ir.cron">
+        <field name="name">Stokzone Connector: send invoices to Stokzone (Odoo mode)</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_stokzone_invoices()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

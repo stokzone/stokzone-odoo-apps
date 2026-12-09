@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stokzone_erp_order_system,stokzone.erp.order system,model_stokzone_erp_order,base.group_system,1,1,1,1
+access_stokzone_erp_order_line_system,stokzone.erp.order.line system,model_stokzone_erp_order_line,base.group_system,1,1,1,1
+access_stokzone_erp_channel_system,stokzone.erp.channel system,model_stokzone_erp_channel,base.group_system,1,1,1,1
+access_stokzone_erp_order_salesman,stokzone.erp.order salesman,model_stokzone_erp_order,sales_team.group_sale_salesman,1,0,0,0
+access_stokzone_erp_order_line_salesman,stokzone.erp.order.line salesman,model_stokzone_erp_order_line,sales_team.group_sale_salesman,1,0,0,0

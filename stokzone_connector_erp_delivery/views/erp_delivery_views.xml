@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stokzone_erp_carrier_view_list" model="ir.ui.view">
+        <field name="name">stokzone.erp.carrier.list</field>
+        <field name="model">stokzone.erp.carrier</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="stokzone_name"/>
+                <field name="carrier_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="stokzone_erp_carrier_action" model="ir.actions.act_window">
+        <field name="name">Stokzone carrier mapping</field>
+        <field name="res_model">stokzone.erp.carrier</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="stock_picking_view_form_stokzone_erp" model="ir.ui.view">
+        <field name="name">stock.picking.form.stokzone_erp</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="stokzone_shipment_id" invisible="not stokzone_shipment_id"/>
+                <field name="stokzone_shipment_error" invisible="not stokzone_shipment_error"/>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem id="menu_stokzone_erp_carriers" name="Carrier mapping"
+              parent="stokzone_connector_erp.menu_stokzone_erp_root"
+              action="stokzone_erp_carrier_action" sequence="30" groups="base.group_system"/>
+</odoo>

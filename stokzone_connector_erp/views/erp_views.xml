@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Stokzone packages -->
+    <record id="stokzone_erp_order_view_list" model="ir.ui.view">
+        <field name="name">stokzone.erp.order.list</field>
+        <field name="model">stokzone.erp.order</field>
+        <field name="arch" type="xml">
+            <tree create="false" decoration-warning="state == 'review'" decoration-danger="state == 'error'"
+                      decoration-muted="state in ('skipped', 'cancelled')">
+                <field name="order_date"/>
+                <field name="platform"/>
+                <field name="store_name" optional="hide"/>
+                <field name="order_number"/>
+                <field name="package_number" optional="show"/>
+                <field name="customer_name"/>
+                <field name="total"/>
+                <field name="currency_code"/>
+                <field name="remote_status"/>
+                <field name="state" widget="badge" decoration-success="state == 'sale'"
+                       decoration-warning="state == 'review'" decoration-danger="state == 'error'"/>
+                <field name="sale_order_id"/>
+                <field name="sale_state" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="stokzone_erp_order_view_form" model="ir.ui.view">
+        <field name="name">stokzone.erp.order.form</field>
+        <field name="model">stokzone.erp.order</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <header>
+                    <button name="action_prepare_sale" type="object" string="Prepare the sale again"
+                            class="btn-primary" invisible="state not in ('new', 'review', 'error')"
+                            groups="base.group_system"/>
+                    <button name="action_open_sale" type="object" string="Open the sale"
+                            invisible="not sale_order_id"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,sale,review"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not issue">
+                        <field name="issue"/>
+                    </div>
+                    <group>
+                        <group string="Marketplace">
+                            <field name="platform"/>
+                            <field name="store_name"/>
+                            <field name="order_number"/>
+                            <field name="package_number"/>
+                            <field name="remote_status"/>
+                            <field name="order_date"/>
+                            <field name="payment_method"/>
+                        </group>
+                        <group string="Odoo">
+                            <field name="partner_id" readonly="state not in ('new', 'review', 'error')"/>
+                            <field name="sale_order_id"/>
+                            <field name="sale_state"/>
+                            <field name="customer_name"/>
+                            <field name="customer_email"/>
+                            <field name="shipping_method"/>
+                            <field name="tracking_number"/>
+                        </group>
+                        <group string="Amounts">
+                            <field name="currency_code"/>
+                            <field name="total"/>
+                            <field name="shipping_cost"/>
+                            <field name="discount_amount"/>
+                            <field name="tax_amount"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="1">
+                        <tree>
+                            <field name="name"/>
+                            <field name="sku"/>
+                            <field name="barcode"/>
+                            <field name="quantity"/>
+                            <field name="unit_price"/>
+                            <field name="line_total"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="stokzone_erp_order_view_search" model="ir.ui.view">
+        <field name="name">stokzone.erp.order.search</field>
+        <field name="model">stokzone.erp.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_number"/>
+                <field name="customer_name"/>
+                <field name="platform"/>
+                <filter name="review" string="Needs review" domain="[('state', 'in', ('review', 'error'))]"/>
+                <filter name="sale" string="Sale prepared" domain="[('state', '=', 'sale')]"/>
+                <group>
+                    <filter name="by_platform" string="Marketplace" context="{'group_by': 'platform'}"/>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="stokzone_erp_order_action" model="ir.actions.act_window">
+        <field name="name">Stokzone packages</field>
+        <field name="res_model">stokzone.erp.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No Stokzone package yet</p>
+            <p>Packages appear here when Settings > Stokzone > Management mode lets Odoo process
+               marketplace orders. By default Stokzone processes them and this list stays empty.</p>
+        </field>
+    </record>
+
+    <!-- Channel profiles -->
+    <record id="stokzone_erp_channel_view_list" model="ir.ui.view">
+        <field name="name">stokzone.erp.channel.list</field>
+        <field name="model">stokzone.erp.channel</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="platform"/>
+                <field name="integration_id" optional="show"/>
+                <field name="company_id" column_invisible="True"/>
+                <field name="warehouse_id"/>
+                <field name="pricelist_id"/>
+                <field name="team_id"/>
+                <field name="journal_id" optional="show"/>
+                <field name="analytic_account_id" optional="hide"/>
+                <field name="auto_confirm"/>
+                <field name="auto_cancel"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="stokzone_erp_channel_action" model="ir.actions.act_window">
+        <field name="name">Stokzone channel profiles</field>
+        <field name="res_model">stokzone.erp.channel</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!-- Products: what was sent to Stokzone -->
+    <record id="product_product_view_form_stokzone_erp" model="ir.ui.view">
+        <field name="name">product.product.form.stokzone_erp</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Stokzone" name="stokzone_erp" groups="base.group_system">
+                    <group>
+                        <field name="stokzone_kind"/>
+                        <field name="stokzone_last_stock"/>
+                        <field name="stokzone_last_price"/>
+                        <field name="stokzone_synced_at"/>
+                        <field name="stokzone_sync_error"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Sales order: link to the package -->
+    <record id="sale_order_view_form_stokzone_erp" model="ir.ui.view">
+        <field name="name">sale.order.form.stokzone_erp</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='client_order_ref']" position="after">
+                <field name="stokzone_erp_order_id" invisible="not stokzone_erp_order_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Invoice: Stokzone answer -->
+    <record id="account_move_view_form_stokzone_erp" model="ir.ui.view">
+        <field name="name">account.move.form.stokzone_erp</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ref']" position="after">
+                <field name="stokzone_invoice_id" invisible="not stokzone_invoice_id"/>
+                <field name="stokzone_invoice_error" invisible="not stokzone_invoice_error"/>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem id="menu_stokzone_erp_root" name="Stokzone" parent="sale.sale_menu_root" sequence="60"
+              groups="sales_team.group_sale_salesman"/>
+    <menuitem id="menu_stokzone_erp_orders" name="Packages" parent="menu_stokzone_erp_root"
+              action="stokzone_erp_order_action" sequence="10"/>
+    <menuitem id="menu_stokzone_erp_channels" name="Channel profiles" parent="menu_stokzone_erp_root"
+              action="stokzone_erp_channel_action" sequence="20" groups="base.group_system"/>
+</odoo>
