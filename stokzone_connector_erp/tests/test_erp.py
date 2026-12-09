@@ -2,6 +2,7 @@
 # Part of Stokzone Connector. License LGPL-3 (see LICENSE file).
 from unittest.mock import patch
 
+from odoo.exceptions import UserError
 from odoo.tests import tagged
 
 from .common import StokzoneErpCase
@@ -136,6 +137,41 @@ class TestOrders(StokzoneErpCase):
         self.assertFalse(pkg.sale_order_id)
         self.assertFalse(self.api.called("GET", "/orders/o10"))
 
+    def test_review_blocks_manual_confirm_until_marked(self):
+        self.configure()
+        self.serve_orders(self.package("o11", sku="NOT-IN-ODOO"))
+        self.env["stokzone.erp.order"]._import_pages()
+        pkg = self.env["stokzone.erp.order"].search([("remote_id", "=", "o11")])
+        self.assertEqual(pkg.state, "review")
+        with self.assertRaises(UserError):
+            pkg.sale_order_id.action_confirm()
+        pkg.action_mark_reviewed()
+        pkg.sale_order_id.action_confirm()
+        self.assertEqual(pkg.sale_order_id.state, "sale")
+
+    def test_failed_order_number_keeps_sale_and_is_retried(self):
+        self.configure(auto_confirm="True", send_order_number="True")
+        self.serve_orders(self.package("o12"))
+        self.api.on("PATCH", "/orders/", lambda p, k: (503, {"detail": "down"}))
+        Order = self.env["stokzone.erp.order"]
+        Order._import_pages()
+        pkg = Order.search([("remote_id", "=", "o12")])
+        self.assertEqual(pkg.sale_order_id.state, "sale")  # not rolled back
+        self.assertFalse(pkg.external_number_sent)
+        self.api.on("PATCH", "/orders/", lambda p, k: (200, {"id": "o12"}))
+        Order._import_pages()
+        self.assertTrue(pkg.external_number_sent)
+
+    def test_unexpected_error_does_not_block_the_cursor(self):
+        self.configure()
+        good_b, good_d = self.package("o14")
+        bad_b, bad_d = self.package("o13")
+        bad_b["items"] = bad_d["items"] = [{"id": "x", "quantity": "not-a-number", "unit_price": "?"}]
+        self.serve_orders((bad_b, bad_d), (good_b, good_d))
+        self.env["stokzone.erp.order"]._import_pages()
+        self.assertEqual(self.erp._get("cursor_id"), "o14")
+        self.assertTrue(self.env["stokzone.erp.order"].search([("remote_id", "=", "o14")]).sale_order_id)
+
     def test_marketplace_cancel_cancels_undelivered_sale(self):
         self.configure(auto_cancel="True")
         self.serve_orders(self.package("o7"))
@@ -195,6 +231,18 @@ class TestStockAndPrice(StokzoneErpCase):
         self.erp._put("scan_stock", False)
         self.assertEqual(Sync._cron_stock(), 0)  # unchanged -> nothing sent
         self.assertEqual(len(self.api.called("PATCH", "/products/variants/bulk")), 1)
+
+    def test_stock_only_from_the_chosen_warehouse(self):
+        other = self.env["stock.warehouse"].create({"name": "Other WH", "code": "OTH"})
+        self.env["stock.quant"]._update_available_quantity(self.product, other.lot_stock_id, 50)
+        self.add_stock(3)
+        self.configure()
+        self.env["stokzone.connector"]._put("warehouse_id", str(self.warehouse.id))
+        self.api.on("PATCH", "/products/variants/bulk", lambda p, k: (200, {
+            "updated": 1, "failed": 0, "results": [{"index": 0, "ok": True}]}))
+        self.env["stokzone.erp.sync"]._cron_stock()
+        items = self.api.called("PATCH", "/products/variants/bulk")[-1][2]["items"]
+        self.assertEqual(items, [{"sku": "SZ-SHIRT-1", "stock": 3}])
 
     def test_simple_product_fallback_and_missing(self):
         self.configure()

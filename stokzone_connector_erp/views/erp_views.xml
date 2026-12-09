@@ -20,6 +20,7 @@
                        decoration-warning="state == 'review'" decoration-danger="state == 'error'"/>
                 <field name="sale_order_id"/>
                 <field name="sale_state" optional="show"/>
+                <field name="attempts" optional="hide"/>
             </tree>
         </field>
     </record>
@@ -33,6 +34,9 @@
                     <button name="action_prepare_sale" type="object" string="Prepare the sale again"
                             class="btn-primary" invisible="state not in ('new', 'review', 'error')"
                             groups="base.group_system"/>
+                    <button name="action_mark_reviewed" type="object" string="Mark as reviewed"
+                            invisible="state not in ('review', 'error') or not sale_order_id"
+                            groups="sales_team.group_sale_salesman_all_leads"/>
                     <button name="action_open_sale" type="object" string="Open the sale"
                             invisible="not sale_order_id"/>
                     <field name="state" widget="statusbar" statusbar_visible="new,sale,review"/>
