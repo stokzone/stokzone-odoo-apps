@@ -31,6 +31,7 @@ _logger = logging.getLogger(__name__)
 
 ORIGIN_PREFIX = "Stokzone / "
 PAGES_PER_RUN = 4
+MAX_ATTEMPTS = 5
 STATES = [("new", "New"), ("sale", "Sale prepared"), ("review", "Needs review"),
           ("skipped", "Not imported"), ("cancelled", "Cancelled"), ("error", "Error")]
 PLATFORM_NAMES = {"trendyol": "Trendyol", "hepsiburada": "Hepsiburada", "n11": "n11", "amazon": "Amazon",
@@ -89,6 +90,7 @@ class StokzoneErpOrder(models.Model):
     sale_order_id = fields.Many2one("sale.order", readonly=True, copy=False, index=True, ondelete="set null")
     sale_state = fields.Selection(related="sale_order_id.state", string="Sale status")
     external_number_sent = fields.Boolean(readonly=True, copy=False)
+    attempts = fields.Integer(readonly=True, copy=False, string="Failed attempts")
     line_ids = fields.One2many("stokzone.erp.order.line", "order_id", string="Lines")
 
     # ------------------------------------------------------------------ import
@@ -109,8 +111,63 @@ class StokzoneErpOrder(models.Model):
             return None, None
         return fields.Datetime.from_string(start).strftime("%Y-%m-%dT%H:%M:%S+00:00"), None
 
+    def init(self):
+        # One package per company, one sale per package - even if two imports race.
+        self.env.cr.execute("CREATE UNIQUE INDEX IF NOT EXISTS stokzone_erp_order_company_remote_uniq "
+                            "ON stokzone_erp_order (company_id, remote_id)")
+
     @api.model
     def _import_pages(self, commit=False, pages=PAGES_PER_RUN):
+        # Only one import at a time (cron and "Import now" must not read the same page twice).
+        self.env.cr.execute("SELECT pg_try_advisory_lock(hashtext('stokzone_erp_order_import'))")
+        if not self.env.cr.fetchone()[0]:
+            return 0
+        try:
+            done = self._import_pages_locked(commit, pages)
+            done += self._retry_failed(commit)
+            return done
+        finally:
+            self.env.cr.execute("SELECT pg_advisory_unlock(hashtext('stokzone_erp_order_import'))")
+
+    @api.model
+    def _run_one(self, record, api_):
+        """Process one package in its own savepoint; never lets one record stop the import."""
+        erp = self.env["stokzone.erp"]
+        try:
+            with self.env.cr.savepoint():
+                record._process(api_)
+        except Exception as error:  # noqa: BLE001 - recorded on the package, retried later
+            text = erp._error_text(error) if isinstance(error, StokzoneApiError) else str(error)
+            record.write({"state": "error", "issue": (text or repr(error))[:2000],
+                          "attempts": record.attempts + 1})
+            return False
+        # The order number is sent outside the sale's savepoint: a failure there must not undo
+        # the confirmed sale (it is retried on the next run).
+        try:
+            with self.env.cr.savepoint():
+                record._send_order_number(api_)
+        except Exception as error:  # noqa: BLE001
+            text = erp._error_text(error) if isinstance(error, StokzoneApiError) else str(error)
+            record.issue = _("Order number not sent to Stokzone yet: %s") % (text or repr(error))[:500]
+        return True
+
+    @api.model
+    def _retry_failed(self, commit=False, limit=20):
+        """Packages that failed (network, quota, missing scope...) are tried again, at most
+        MAX_ATTEMPTS times; confirmed sales whose order number did not reach Stokzone too."""
+        api_ = self.env["stokzone.erp"]._api()
+        records = self.search([("state", "=", "error"), ("attempts", "<", MAX_ATTEMPTS)], limit=limit)
+        if self.env["stokzone.erp"]._flag("send_order_number"):
+            records |= self.search([("state", "=", "sale"), ("external_number_sent", "=", False),
+                                    ("sale_order_id.state", "=", "sale")], limit=limit)
+        for record in records:
+            self._run_one(record, api_)
+        if commit and records:
+            self.env.cr.commit()  # pylint: disable=invalid-commit
+        return len(records)
+
+    @api.model
+    def _import_pages_locked(self, commit=False, pages=PAGES_PER_RUN):
         erp = self.env["stokzone.erp"]
         since, since_id = self._since()
         if not since:
@@ -126,13 +183,14 @@ class StokzoneErpOrder(models.Model):
                 return done
             items = [i for i in page.get("items") or [] if isinstance(i, dict) and i.get("id")]
             for item in items:
-                record = self._upsert(item)
                 try:
                     with self.env.cr.savepoint():
-                        record._process(api_)
-                except (UserError, StokzoneApiError) as error:
-                    text = erp._error_text(error) if isinstance(error, StokzoneApiError) else str(error)
-                    record.write({"state": "error", "issue": text[:2000]})
+                        record = self._upsert(item)
+                except Exception as error:  # noqa: BLE001 - a malformed row must not block the cursor
+                    erp._c()._log("error", _("Stokzone package %s could not be read: %s")
+                                  % (item.get("id"), str(error)[:300]))
+                    continue
+                self._run_one(record, api_)
                 done += 1
             nxt, nxt_id = page.get("next_since"), page.get("next_since_id")
             if items and nxt:
@@ -258,7 +316,9 @@ class StokzoneErpOrder(models.Model):
         if sale and sale.state not in ("draft", "sent", "cancel"):
             if sale.stokzone_erp_revision and self.revision and sale.stokzone_erp_revision != self.revision:
                 self._activity(sale, _("The Stokzone order changed after confirmation"))
-            return self._send_order_number(api_)
+            if self.state == "error":
+                self.write({"state": "sale", "issue": False})
+            return True
         if sale and sale.state == "cancel":
             return False
         if not sale and status not in self._sale_statuses():
@@ -272,9 +332,7 @@ class StokzoneErpOrder(models.Model):
         self._prepare_sale()
         if self.state == "sale" and self.sale_order_id.state in ("draft", "sent"):
             if self._profile()._decide("auto_confirm", erp._flag("auto_confirm")):
-                self.sale_order_id.action_confirm()
-        if self.sale_order_id.state == "sale":
-            self._send_order_number(api_)
+                self.sale_order_id.with_context(stokzone_erp_confirm=True).action_confirm()
         return True
 
     def _handle_cancel(self):
@@ -488,6 +546,12 @@ class StokzoneErpOrder(models.Model):
             rec._prepare_sale()
         return True
 
+    def action_mark_reviewed(self):
+        """The operator checked the sale draft: it may now be confirmed."""
+        for rec in self.filtered(lambda r: r.state in ("review", "error") and r.sale_order_id):
+            rec.write({"state": "sale", "issue": False})
+        return True
+
     def action_open_sale(self):
         self.ensure_one()
         if not self.sale_order_id:
@@ -540,6 +604,16 @@ class StokzoneErpOrderLine(models.Model):
 
 class SaleOrder(models.Model):
     _inherit = "sale.order"
+
+    def action_confirm(self):
+        # A package waiting for review (unknown product, total mismatch, cancelled on the
+        # marketplace...) must not be confirmed by accident: review it on the package first.
+        if not self.env.context.get("stokzone_erp_confirm"):
+            blocked = self.filtered(lambda o: o.stokzone_erp_order_id.state in ("review", "error"))
+            if blocked:
+                raise UserError(_("Review the Stokzone package first (Sales > Stokzone > Packages): %s")
+                                % ", ".join(blocked.mapped("name")))
+        return super().action_confirm()
 
     stokzone_erp_order_id = fields.Many2one("stokzone.erp.order", readonly=True, copy=False, index=True,
                                             string="Stokzone package")
