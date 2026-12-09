@@ -327,6 +327,28 @@ class TestInvoices(StokzoneErpCase):
         headers = self.api.called("POST", "/orders/i1/invoices")[0][4]
         self.assertTrue(headers.get("Idempotency-Key"))
 
+    def test_stokzone_einvoice_refusal_is_final(self):
+        """E-invoice connected in Stokzone: Stokzone refuses, the invoice is marked and not retried."""
+        journal = self.env["account.journal"].search([("type", "=", "sale"),
+                                                      ("company_id", "=", self.env.company.id)], limit=1)
+        if not journal:
+            self.skipTest("no sales journal (no chart of accounts) in this database")
+        self.configure(auto_confirm="True", push_invoices="True")
+        self.serve_orders(self.package("i2"))
+        self.env["stokzone.erp.order"]._import_pages()
+        sale = self.env["stokzone.erp.order"].search([("remote_id", "=", "i2")]).sale_order_id
+        sale.order_line.qty_delivered = 1
+        move = sale._create_invoices()
+        move.action_post()
+        self.api.on("POST", "/orders/i2/invoices", lambda p, k: (409, {"detail": {
+            "code": "stokzone_einvoice_active", "message": "E-fatura Stokzone'da bagli (KolayBi)."}}))
+        with patch.object(type(move), "_stokzone_pdf", lambda self: b"%PDF-1.4 test"):
+            self.assertEqual(self.env["account.move"]._cron_stokzone_invoices(), 0)
+            self.assertEqual(self.env["account.move"]._cron_stokzone_invoices(), 0)
+        self.assertEqual(len(self.api.called("POST", "/orders/i2/invoices")), 1)
+        self.assertIn("KolayBi", move.stokzone_invoice_error)
+        self.assertFalse(move.stokzone_invoice_id)
+
 
 @tagged("post_install", "-at_install", "stokzone")
 class TestNilveraInvoices(StokzoneErpCase):

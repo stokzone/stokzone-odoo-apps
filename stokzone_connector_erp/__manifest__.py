@@ -5,7 +5,7 @@
     "summary": "Choose who manages orders, stock and prices: Stokzone (default) or Odoo. "
                "In Odoo mode marketplace orders become Odoo sales orders, Odoo stock and prices "
                "are published to Stokzone and invoices are reported back.",
-    "version": "19.0.1.0.3",
+    "version": "19.0.1.0.4",
     "category": "Sales/Sales",
     "author": "Stokzone",
     "website": "https://stokzone.com",

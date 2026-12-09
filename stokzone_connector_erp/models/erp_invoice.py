@@ -20,6 +20,9 @@ from ..client import StokzoneApiError
 _logger = logging.getLogger(__name__)
 
 BATCH = 20
+# Stokzone refuses an outside sales invoice when it issues the official e-invoice itself
+# (e-invoice connected in Stokzone, or Stokzone already opened this order's invoice).
+STOKZONE_INVOICES = ("stokzone_einvoice_active", "order_invoiced_in_stokzone")
 
 
 class AccountMove(models.Model):
@@ -137,6 +140,11 @@ class AccountMove(models.Model):
             except StokzoneApiError as error:
                 if error.code in (429, "network") or (isinstance(error.code, int) and error.code >= 500):
                     break  # retried by the next run
+                if error.code == 409 and getattr(error, "reason", "") in STOKZONE_INVOICES:
+                    move.stokzone_invoice_error = (_(
+                        "Not sent: Stokzone issues the official e-invoice of this order.") + " "
+                        + (error.detail or ""))[:250]
+                    continue
                 move.stokzone_invoice_error = erp._error_text(error)[:250]
                 continue
             move.write({"stokzone_invoice_id": str(result.get("id") or "sent")[:64],
