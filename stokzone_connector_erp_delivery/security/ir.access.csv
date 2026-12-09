@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_stokzone_erp_carrier_system,stokzone.erp.carrier system,stokzone.erp.carrier,base.group_system,crud,
