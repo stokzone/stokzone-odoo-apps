@@ -3,9 +3,13 @@
 """Posted Odoo invoices of Stokzone orders -> Stokzone (PDF). Stokzone forwards a sales invoice
 to the marketplace through its own invoice chain (Trendyol, Hepsiburada, n11, ...).
 
-Active only when orders are processed in Odoo AND "send invoices" is enabled. The PDF is the
-invoice's own attachment when there is one (e.g. the official e-invoice PDF), otherwise the
-standard invoice report."""
+Active only when orders are processed in Odoo AND "send invoices" is enabled.
+
+Turkish e-invoice (Odoo's l10n_tr_nilvera_einvoice, Odoo 17-19): when the company is connected
+to Nilvera, an invoice is sent only after Nilvera reports it as accepted ("succeed") AND the
+official PDF downloaded from Nilvera is on the invoice. Odoo's own report PDF is not an official
+document and is never sent for such a company. Without Nilvera the invoice's own PDF attachment is
+used when there is one, otherwise the standard invoice report."""
 import base64
 import logging
 
@@ -31,8 +35,36 @@ class AccountMove(models.Model):
             sales = self.reversed_entry_id.invoice_line_ids.sale_line_ids.order_id
         return sales.stokzone_erp_order_id[:1]
 
+    # -- Turkish e-invoice (Nilvera) --------------------------------------------------------------
+    @api.model
+    def _stokzone_nilvera_company_ids(self):
+        """Companies whose invoices go through Odoo's Nilvera e-invoice flow."""
+        company = self.env["res.company"]
+        if "l10n_tr_nilvera_send_status" not in self._fields or "l10n_tr_nilvera_api_key" not in company._fields:
+            return []
+        return company.sudo().search([("l10n_tr_nilvera_api_key", "!=", False)]).ids
+
+    def _stokzone_official_pdf(self):
+        """The PDF Odoo downloaded from Nilvera (any PDF attachment that is not Odoo's own report)."""
+        self.ensure_one()
+        report = self.invoice_pdf_report_id if "invoice_pdf_report_id" in self._fields else False
+        main = getattr(self, "message_main_attachment_id", False)
+        if main and main.mimetype == "application/pdf" and main != report:
+            return main
+        attachments = self.env["ir.attachment"].search([
+            ("res_model", "=", "account.move"), ("res_id", "=", self.id),
+            ("mimetype", "=", "application/pdf")], order="id desc")
+        return (attachments - report)[:1] if report else attachments[:1]
+
+    def _stokzone_document_type(self):
+        status = getattr(self.partner_id.commercial_partner_id, "l10n_tr_nilvera_customer_status", False)
+        return {"einvoice": "e_invoice", "earchive": "e_archive"}.get(status)
+
     def _stokzone_pdf(self):
         self.ensure_one()
+        if self.company_id.id in self._stokzone_nilvera_company_ids():
+            official = self._stokzone_official_pdf()
+            return official.raw if official else False
         attachments = self.env["ir.attachment"].search([
             ("res_model", "=", "account.move"), ("res_id", "=", self.id),
             ("mimetype", "=", "application/pdf")], order="id desc")
@@ -52,6 +84,9 @@ class AccountMove(models.Model):
             "currency": self.currency_id.name,
             "pdf_base64": base64.b64encode(self._stokzone_pdf()).decode(),
         }
+        document_type = self._stokzone_document_type() if self.company_id.id in             self._stokzone_nilvera_company_ids() else False
+        if document_type:
+            values["document_type"] = document_type
         if self.invoice_date:
             values["invoice_date"] = fields.Date.to_string(self.invoice_date) + "T00:00:00"
         if self.move_type == "out_refund":
@@ -64,17 +99,35 @@ class AccountMove(models.Model):
         if not (erp._ready("orders") and erp._flag("push_invoices")):
             return 0
         api_ = erp._api()
-        moves = self.search([
+        domain = [
             ("state", "=", "posted"), ("move_type", "in", ("out_invoice", "out_refund")),
             ("stokzone_invoice_id", "=", False), ("stokzone_invoice_error", "=", False),
             ("invoice_line_ids.sale_line_ids.order_id.stokzone_erp_order_id", "!=", False),
-        ], order="id", limit=BATCH)
+        ]
+        nilvera = self._stokzone_nilvera_company_ids()
+        if nilvera:
+            # Still being processed by Nilvera / GİB: not official yet, so not picked up (and it
+            # does not take a slot of the batch either).
+            domain += ["|", ("company_id", "not in", nilvera), ("l10n_tr_nilvera_send_status", "=", "succeed")]
+        moves = self.search(domain, order="id", limit=BATCH)
         db_key = (self.env["stokzone.connector"]._param("database.uuid") or self.env.cr.dbname)[:8]
         sent = 0
         for move in moves:
             package = move._stokzone_package()
             if not package:
                 continue
+            if move.company_id.id in nilvera and not move._stokzone_official_pdf():
+                if hasattr(move, "l10n_tr_nilvera_get_pdf"):  # Odoo 19: download it now
+                    try:
+                        with self.env.cr.savepoint():
+                            move.l10n_tr_nilvera_get_pdf()
+                    except Exception as error:  # noqa: BLE001 - Nilvera unreachable: next run
+                        _logger.info("Stokzone: Nilvera PDF of %s not downloaded: %s", move.name, error)
+                if not move._stokzone_official_pdf():
+                    move.stokzone_invoice_error = _(
+                        "The official e-invoice PDF is not on this invoice yet. Download it from "
+                        "Nilvera (or attach it), then press Resend to Stokzone.")
+                    continue
             if move.move_type == "out_refund" and not move.reversed_entry_id.stokzone_invoice_id:
                 move.stokzone_invoice_error = _("The original invoice was not sent to Stokzone.")
                 continue
