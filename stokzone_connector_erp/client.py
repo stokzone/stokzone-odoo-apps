@@ -18,11 +18,12 @@ TIMEOUT = (5, 30)
 
 
 class StokzoneApiError(Exception):
-    def __init__(self, code, detail="", retry_after=0):
+    def __init__(self, code, detail="", retry_after=0, reason=""):
         super().__init__("%s %s" % (code, detail))
         self.code = code
         self.detail = detail
         self.retry_after = retry_after
+        self.reason = reason  # machine-readable code of a structured error ({"code", "message"})
 
 
 def environment_for(api_key):
@@ -65,9 +66,13 @@ class StokzoneApi:
                 detail = body.get("detail") if isinstance(body, dict) else ""
             except ValueError:
                 pass
+            reason = ""
+            if isinstance(detail, dict):
+                reason = str(detail.get("code") or "")
+                detail = detail.get("message") or ""
             retry = response.headers.get("Retry-After", "")
             raise StokzoneApiError(response.status_code, str(detail or "")[:300],
-                                   int(retry) if retry.isdigit() else 0)
+                                   int(retry) if retry.isdigit() else 0, reason)
         try:
             return response.json()
         except ValueError:
