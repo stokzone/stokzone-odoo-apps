@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 # Part of Stokzone Connector. License LGPL-3 (see LICENSE file).
+import base64
 from unittest.mock import patch
 
 from odoo.exceptions import UserError
@@ -325,3 +326,52 @@ class TestInvoices(StokzoneErpCase):
         self.assertEqual(move.stokzone_invoice_id, "inv-remote-1")
         headers = self.api.called("POST", "/orders/i1/invoices")[0][4]
         self.assertTrue(headers.get("Idempotency-Key"))
+
+
+@tagged("post_install", "-at_install", "stokzone")
+class TestNilveraInvoices(StokzoneErpCase):
+    """Turkish e-invoice: only the official (Nilvera) PDF of an accepted invoice is sent."""
+
+    def _posted_invoice(self, oid):
+        if "l10n_tr_nilvera_send_status" not in self.env["account.move"]._fields:
+            self.skipTest("l10n_tr_nilvera_einvoice is not installed")
+        journal = self.env["account.journal"].search([("type", "=", "sale"),
+                                                      ("company_id", "=", self.env.company.id)], limit=1)
+        if not journal:
+            self.skipTest("no sales journal (no chart of accounts) in this database")
+        self.env.company.sudo().l10n_tr_nilvera_api_key = "test-key"
+        self.configure(auto_confirm="True", push_invoices="True")
+        self.serve_orders(self.package(oid))
+        self.env["stokzone.erp.order"]._import_pages()
+        sale = self.env["stokzone.erp.order"].search([("remote_id", "=", oid)]).sale_order_id
+        sale.order_line.qty_delivered = 1
+        move = sale._create_invoices()
+        move.action_post()
+        move.partner_id.commercial_partner_id.l10n_tr_nilvera_customer_status = "earchive"
+        self.api.on("POST", "/orders/%s/invoices" % oid, lambda p, k: (201, {"id": "inv-n1"}))
+        return move
+
+    def test_waits_until_nilvera_accepts_and_sends_official_pdf(self):
+        move = self._posted_invoice("n1")
+        Move = self.env["account.move"]
+        no_download = patch.object(type(move), "l10n_tr_nilvera_get_pdf", lambda self: None, create=True)
+        with no_download:
+            for status in ("not_sent", "sent", "waiting"):
+                move.l10n_tr_nilvera_send_status = status
+                self.assertEqual(Move._cron_stokzone_invoices(), 0)
+                self.assertFalse(move.stokzone_invoice_error)
+            # Accepted, but only Odoo's own report exists: never sent, the user is told why.
+            move.l10n_tr_nilvera_send_status = "succeed"
+            self.assertEqual(Move._cron_stokzone_invoices(), 0)
+            self.assertTrue(move.stokzone_invoice_error)
+            self.assertFalse(self.api.called("POST", "/orders/n1/invoices"))
+            official = self.env["ir.attachment"].create({
+                "name": "GIB2026000000001.pdf", "res_model": "account.move", "res_id": move.id,
+                "raw": b"%PDF-1.4 official", "mimetype": "application/pdf", "type": "binary"})
+            move.message_main_attachment_id = official
+            move.action_stokzone_resend_invoice()
+            self.assertEqual(Move._cron_stokzone_invoices(), 1)
+        body = self.api.called("POST", "/orders/n1/invoices")[0][2]
+        self.assertEqual(base64.b64decode(body["pdf_base64"]), b"%PDF-1.4 official")
+        self.assertEqual(body["document_type"], "e_archive")
+        self.assertEqual(move.stokzone_invoice_id, "inv-n1")
