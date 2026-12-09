@@ -186,6 +186,7 @@ class ResConfigSettings(models.TransientModel):
                                        config_parameter="stokzone_connector.erp_api_key")
     stokzone_erp_environment = fields.Char(compute="_compute_stokzone_erp", string="Environment")
     stokzone_erp_is_copy = fields.Boolean(compute="_compute_stokzone_erp")
+    stokzone_erp_stokzone_invoices = fields.Char(compute="_compute_stokzone_erp")
     stokzone_erp_orders_effective = fields.Boolean(compute="_compute_stokzone_erp")
     stokzone_erp_stock_effective = fields.Boolean(compute="_compute_stokzone_erp")
     stokzone_erp_price_effective = fields.Boolean(compute="_compute_stokzone_erp")
@@ -240,6 +241,9 @@ class ResConfigSettings(models.TransientModel):
             erp = self.env["stokzone.erp"]
             bound = erp._get("bound_db")
             rec.stokzone_erp_is_copy = bool(bound) and bound != erp._db_identity()
+            notice = erp._get("stokzone_invoices")
+            rec.stokzone_erp_stokzone_invoices = notice if notice and notice != "1" else (
+                _("E-invoicing is connected in Stokzone.") if notice else False)
             mode = rec.stokzone_erp_mode or "stokzone"
             for area in AREAS:
                 value = mode if mode != "custom" else (rec["stokzone_erp_auth_" + area] or "stokzone")
