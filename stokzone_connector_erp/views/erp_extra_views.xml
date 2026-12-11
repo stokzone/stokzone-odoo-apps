@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Order recovery -->
+    <record id="stokzone_erp_recover_view_form" model="ir.ui.view">
+        <field name="name">stokzone.erp.recover.form</field>
+        <field name="model">stokzone.erp.recover</field>
+        <field name="arch" type="xml">
+            <form string="Order recovery">
+                <p class="text-muted">Re-reads Stokzone packages without moving the regular import.
+                    Existing packages are updated, never duplicated.</p>
+                <group>
+                    <field name="mode" widget="radio"/>
+                    <field name="remote_id" invisible="mode != 'package'" required="mode == 'package'"/>
+                    <field name="date_from" invisible="mode != 'range'" required="mode == 'range'"/>
+                    <field name="date_to" invisible="mode != 'range'" required="mode == 'range'"/>
+                    <field name="platform" invisible="mode != 'range'"/>
+                    <field name="status" invisible="mode != 'range'"/>
+                </group>
+                <p class="text-muted" invisible="mode != 'range'">At most 31 days; the period uses the
+                    package's last change time.</p>
+                <footer>
+                    <button name="action_run" type="object" string="Re-read" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="stokzone_erp_recover_action" model="ir.actions.act_window">
+        <field name="name">Order recovery</field>
+        <field name="res_model">stokzone.erp.recover</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Listing status -->
+    <record id="stokzone_erp_listing_status_view_form" model="ir.ui.view">
+        <field name="name">stokzone.erp.listing.status.form</field>
+        <field name="model">stokzone.erp.listing.status</field>
+        <field name="arch" type="xml">
+            <form string="Stokzone listing status" create="false" edit="false">
+                <div class="alert alert-info" role="alert" invisible="not message">
+                    <field name="message"/>
+                </div>
+                <group>
+                    <group>
+                        <field name="product_id"/>
+                        <field name="sku"/>
+                    </group>
+                    <group>
+                        <field name="stock"/>
+                        <field name="price"/>
+                        <field name="queued"/>
+                    </group>
+                </group>
+                <field name="line_ids">
+                    <list decoration-danger="stock_status in ('failed', 'not_found') or price_status in ('failed', 'not_found')"
+                              decoration-muted="not is_active">
+                        <field name="platform"/>
+                        <field name="store_name"/>
+                        <field name="platform_sku" optional="show"/>
+                        <field name="is_active" optional="hide"/>
+                        <field name="last_sent_stock"/>
+                        <field name="stock_status" widget="badge"/>
+                        <field name="stock_sent_at" optional="show"/>
+                        <field name="last_sent_price"/>
+                        <field name="price_status" widget="badge"/>
+                        <field name="price_sent_at" optional="show"/>
+                        <field name="error" optional="show"/>
+                    </list>
+                </field>
+                <p class="text-muted">"Sent" means Stokzone delivered the value; "Confirmed" means the
+                    marketplace confirmed it. Read from Stokzone's records - no marketplace request is made.</p>
+                <footer>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="product_product_view_form_stokzone_listing" model="ir.ui.view">
+        <field name="name">product.product.form.stokzone_listing</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="stokzone_connector_erp.product_product_view_form_stokzone_erp"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='stokzone_erp']/group" position="after">
+                <button name="action_stokzone_listing_status" type="object" class="btn-secondary"
+                        string="Marketplace listing status" invisible="not default_code"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Create in Stokzone -->
+    <record id="product_template_view_form_stokzone_create" model="ir.ui.view">
+        <field name="name">product.template.form.stokzone_create</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Stokzone" name="stokzone_create" groups="base.group_system">
+                    <group>
+                        <field name="stokzone_product_id"/>
+                        <field name="stokzone_create_error"/>
+                    </group>
+                    <button name="action_stokzone_create_product" type="object" class="btn-secondary"
+                            string="Create in Stokzone" invisible="stokzone_product_id"/>
+                    <p class="text-muted">The card opens in Stokzone at zero stock with the price of
+                        the pricelist chosen in Settings > Stokzone. Every variant needs a distinct internal
+                        reference; at most 100 variants per card.</p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_stokzone_create_product" model="ir.actions.server">
+        <field name="name">Create in Stokzone</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_stokzone_create_product()</field>
+    </record>
+
+    <!-- Returns -->
+    <record id="stokzone_erp_return_view_list" model="ir.ui.view">
+        <field name="name">stokzone.erp.return.list</field>
+        <field name="model">stokzone.erp.return</field>
+        <field name="arch" type="xml">
+            <list create="false" decoration-muted="status in ('REJECTED', 'CANCELLED')"
+                      decoration-warning="status == 'PENDING'">
+                <field name="requested_at"/>
+                <field name="platform"/>
+                <field name="platform_return_id"/>
+                <field name="platform_order_id"/>
+                <field name="customer_name"/>
+                <field name="reason" optional="show"/>
+                <field name="refund_amount"/>
+                <field name="currency_code" optional="hide"/>
+                <field name="status" widget="badge"/>
+                <field name="platform_status" optional="hide"/>
+                <field name="erp_order_id" optional="show"/>
+                <field name="sale_order_id" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="stokzone_erp_return_view_form" model="ir.ui.view">
+        <field name="name">stokzone.erp.return.form</field>
+        <field name="model">stokzone.erp.return</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false">
+                <header>
+                    <button name="action_open_sale" type="object" string="Open the sale"
+                            invisible="not sale_order_id"/>
+                    <field name="status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Marketplace">
+                            <field name="platform"/>
+                            <field name="platform_return_id"/>
+                            <field name="platform_order_id"/>
+                            <field name="platform_status"/>
+                            <field name="reason"/>
+                            <field name="requested_at"/>
+                            <field name="completed_at"/>
+                        </group>
+                        <group string="Odoo">
+                            <field name="erp_order_id"/>
+                            <field name="sale_order_id"/>
+                            <field name="customer_name"/>
+                            <field name="refund_amount"/>
+                            <field name="currency_code"/>
+                            <field name="cargo_provider"/>
+                            <field name="cargo_tracking_no"/>
+                        </group>
+                    </group>
+                    <field name="items_text"/>
+                    <p class="text-muted">Return decisions are made on the marketplace. Create the return
+                        receipt and credit note with the standard Odoo documents.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="stokzone_erp_return_view_search" model="ir.ui.view">
+        <field name="name">stokzone.erp.return.search</field>
+        <field name="model">stokzone.erp.return</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="platform_return_id"/>
+                <field name="platform_order_id"/>
+                <field name="customer_name"/>
+                <filter name="pending" string="Pending" domain="[('status', '=', 'PENDING')]"/>
+                <group>
+                    <filter name="by_platform" string="Marketplace" context="{'group_by': 'platform'}"/>
+                    <filter name="by_status" string="Status" context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="stokzone_erp_return_action" model="ir.actions.act_window">
+        <field name="name">Marketplace returns</field>
+        <field name="res_model">stokzone.erp.return</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No marketplace return yet</p>
+            <p>Returns are read from Stokzone every hour when Odoo processes marketplace orders.</p>
+        </field>
+    </record>
+
+    <record id="action_stokzone_fetch_returns" model="ir.actions.server">
+        <field name="name">Read returns now</field>
+        <field name="model_id" ref="model_stokzone_erp_return"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_fetch_now()</field>
+    </record>
+
+    <menuitem id="menu_stokzone_erp_returns" name="Returns" parent="menu_stokzone_erp_root"
+              action="stokzone_erp_return_action" sequence="15"/>
+    <menuitem id="menu_stokzone_erp_returns_fetch" name="Read returns now" parent="menu_stokzone_erp_root"
+              action="action_stokzone_fetch_returns" sequence="16" groups="base.group_system"/>
+    <menuitem id="menu_stokzone_erp_recover" name="Order recovery" parent="menu_stokzone_erp_root"
+              action="stokzone_erp_recover_action" sequence="18" groups="base.group_system"/>
+</odoo>

@@ -4,3 +4,8 @@ access_stokzone_erp_order_line_system,stokzone.erp.order.line system,model_stokz
 access_stokzone_erp_channel_system,stokzone.erp.channel system,model_stokzone_erp_channel,base.group_system,1,1,1,1
 access_stokzone_erp_order_salesman,stokzone.erp.order salesman,model_stokzone_erp_order,sales_team.group_sale_salesman,1,0,0,0
 access_stokzone_erp_order_line_salesman,stokzone.erp.order.line salesman,model_stokzone_erp_order_line,sales_team.group_sale_salesman,1,0,0,0
+access_stokzone_erp_return_system,stokzone.erp.return system,model_stokzone_erp_return,base.group_system,1,1,1,1
+access_stokzone_erp_recover_system,stokzone.erp.recover system,model_stokzone_erp_recover,base.group_system,1,1,1,1
+access_stokzone_erp_listing_status_system,stokzone.erp.listing.status system,model_stokzone_erp_listing_status,base.group_system,1,1,1,1
+access_stokzone_erp_listing_status_line_system,stokzone.erp.listing.status.line system,model_stokzone_erp_listing_status_line,base.group_system,1,1,1,1
+access_stokzone_erp_return_salesman,stokzone.erp.return salesman,model_stokzone_erp_return,sales_team.group_sale_salesman,1,0,0,0
