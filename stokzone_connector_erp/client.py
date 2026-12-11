@@ -117,3 +117,24 @@ class StokzoneApi:
     def set_product_value(self, sku, field, value):
         """PATCH /products/{sku}/stock|price for simple (variant-less) products."""
         return self.request("PATCH", "/products/%s/%s" % (_safe(sku), field), json={field: value})
+
+    # ------------------------------------------------------------------ catalog / listings / returns
+    def sync_status(self, sku):
+        """GET /products/{sku}/sync-status - last stock/price sent per listing and its result.
+        Read from Stokzone's own records; no marketplace request is made."""
+        return self.request("GET", "/products/%s/sync-status" % _safe(sku))
+
+    def create_product(self, values, idempotency_key=None):
+        """POST /products - one card; `options` + `variants` create a variable card (max 100).
+        409 = the SKU already exists in Stokzone."""
+        return self.request("POST", "/products", ok=(200, 201), idempotency_key=idempotency_key,
+                            json=values)
+
+    def return_page(self, offset=0, limit=50):
+        page = self.request("GET", "/returns", params={"offset": offset, "limit": limit})
+        if not isinstance(page, dict) or not isinstance(page.get("items"), list):
+            raise StokzoneApiError("response", "returns page")
+        return page
+
+    def return_detail(self, return_id):
+        return self.request("GET", "/returns/%s" % _safe(return_id))
