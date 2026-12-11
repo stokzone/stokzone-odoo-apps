@@ -43,4 +43,13 @@
         <field name="interval_type">minutes</field>
         <field name="active" eval="True"/>
     </record>
+    <record id="ir_cron_stokzone_erp_returns" model="ir.cron">
+        <field name="name">Stokzone Connector: read marketplace returns (Odoo mode)</field>
+        <field name="model_id" ref="model_stokzone_erp_return"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_returns()</field>
+        <field name="interval_number">60</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
 </odoo>
